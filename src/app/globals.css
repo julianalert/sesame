@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
+/*
+ * Sésame design tokens.
+ * Foundation: navy chrome, azure actions, ivory page, white surfaces,
+ * 12px radius, hairline borders, one soft shadow. Sizes run a step larger
+ * than usual because many readers are over 65.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  --background: oklch(98.1% 0.009 86);
+  --foreground: oklch(23.5% 0.052 252);
+  --surface: oklch(100% 0 0);
+  --navy: oklch(24.5% 0.047 253);
+  --navy-soft: oklch(30% 0.05 253);
+
+  --primary: oklch(54% 0.19 254);
+  --primary-hover: oklch(48% 0.19 254);
+  --primary-foreground: oklch(100% 0 0);
+
+  --secondary: oklch(95.5% 0.022 247);
+  --muted: oklch(95.5% 0.016 247);
+  --muted-foreground: oklch(45% 0.035 252);
+  --accent: oklch(94% 0.035 247);
+  --accent-foreground: oklch(39% 0.145 254);
+
+  --success: oklch(45% 0.13 148);
+  --success-soft: oklch(96% 0.04 145);
+  --warning: oklch(48% 0.15 55);
+  --warning-soft: oklch(96.5% 0.045 75);
+  --destructive: oklch(52% 0.2 27);
+  --destructive-soft: oklch(96% 0.03 27);
+
+  --border: oklch(47% 0.05 252 / 0.16);
+  --input: oklch(47% 0.05 252 / 0.32);
+  --ring: oklch(54% 0.19 254);
+
+  --card-shadow: 0 6px 24px oklch(24.5% 0.047 253 / 0.05);
+  --hero-wash: linear-gradient(
+    90deg,
+    oklch(98.1% 0.009 86 / 0.96) 0%,
+    oklch(98.1% 0.009 86 / 0.9) 32%,
+    oklch(98.1% 0.009 86 / 0.45) 52%,
+    oklch(98.1% 0.009 86 / 0) 70%
+  );
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-card: var(--card-shadow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.hero-wash {
+  background: var(--hero-wash);
+}
+
+@media (max-width: 767px) {
+  .hero-wash {
+    background: linear-gradient(
+      180deg,
+      oklch(98.1% 0.009 86 / 0.97) 0%,
+      oklch(98.1% 0.009 86 / 0.92) 55%,
+      oklch(98.1% 0.009 86 / 0.55) 100%
+    );
+  }
 }

@@ -1,0 +1,275 @@
+page,nom,mot_cle,role,zone,volume_mensuel,cpc_eur,kd
+/,Accueil,aide à domicile,Principal,France,22200,5.1,70
+/,Accueil,aide à domicile personne âgée,Principal,France,3600,5.06,59
+/,Accueil,aide aux personnes âgées,Principal,France,5400,3.63,49
+/,Accueil,services à la personne,Principal,France,8100,3.83,35
+/,Accueil,aide personne âgée,Secondaire,France,5400,3.63,50
+/,Accueil,maintien à domicile,Secondaire,France,880,5.05,22
+/,Accueil,aide à la personne,Secondaire,France,5400,4.65,
+/,Accueil,service d'aide à domicile,Secondaire,France,880,5.14,
+/,Accueil,aide à domicile tarif,Secondaire,France,720,2.35,
+/,Accueil,bien vieillir chez soi,Secondaire,France,320,0.91,15
+/,Accueil,dame de compagnie,Secondaire,France,1600,2.23,19
+/,Accueil,conciergerie senior,Secondaire,France,70,2.64,0
+/,Accueil,aide à domicile troyes,Local,France,70,,
+/,Accueil,aide a domicile troyes,Local,France,70,,
+/,Accueil,service à la personne troyes,Local,France,30,,
+/,Accueil,service a la personne troyes,Local,France,30,,
+/,Accueil,aide à la personne troyes,Local,France,20,,
+/,Accueil,aide a la personne troyes,Local,France,20,,
+/,Accueil,aide aux personnes âgées troyes,Local,France,10,,
+/,Accueil,services à domicile troyes,Local,France,10,,
+/,Accueil,aide à domicile aube,Local,France,10,,
+/,Accueil,activités seniors troyes,Local,France,30,,
+/,Accueil,auxiliaire de vie,À éviter,France,27100,,
+/,Accueil,auxiliaire de vie troyes,À éviter,France,30,,
+/compagnie,Compagnie,dame de compagnie,Principal,France,1600,2.23,19
+/compagnie,Compagnie,dame de compagnie pour personne âgée,Principal,France,390,2.93,0
+/compagnie,Compagnie,compagnie pour personne âgée,Principal,France,50,2.46,5
+/compagnie,Compagnie,dames de compagnie pour personnes âgées,Secondaire,France,70,2.94,
+/compagnie,Compagnie,personne de compagnie pour personne âgée,Secondaire,France,50,2.98,
+/compagnie,Compagnie,tenir compagnie aux personnes agées,Secondaire,France,50,2.82,
+/compagnie,Compagnie,compagnie senior,Secondaire,France,70,1.46,0
+/compagnie,Compagnie,personne de compagnie,Secondaire,France,40,2.47,
+/compagnie,Compagnie,dame de compagnie tarif,Secondaire,France,50,0.9,0
+/compagnie,Compagnie,tarif horaire dame de compagnie,Secondaire,France,50,1.95,
+/compagnie,Compagnie,prix dame de compagnie,Secondaire,France,30,1.14,
+/compagnie,Compagnie,recherche dame de compagnie à domicile,Secondaire,France,40,3.5,
+/compagnie,Compagnie,trouver une dame de compagnie pour personne agée,Secondaire,France,20,4.45,
+/compagnie,Compagnie,dame de compagnie pour senior,Secondaire,France,20,3.12,
+/compagnie,Compagnie,accompagnant personne âgée,Secondaire,France,260,3.47,
+/compagnie,Compagnie,dame de compagnie troyes,Local,France,0,,
+/compagnie,Compagnie,compagnie personne âgée troyes,Local,France,0,,
+/compagnie,Compagnie,senior compagnie troyes,Local,France,50,,
+/compagnie,Compagnie,salaire dame de compagnie,À éviter,France,480,,
+/compagnie,Compagnie,recherche dame de compagnie nourrie logée,À éviter,France,590,,
+/compagnie,Compagnie,homme de compagnie,À éviter,France,260,,
+/compagnie,Compagnie,femme de compagnie pour homme,À éviter,France,210,,
+/compagnie,Compagnie,senior compagnie aide à domicile,À éviter,France,3600,,
+/conciergerie-senior,Conciergerie senior,conciergerie senior,Principal,France,70,2.64,0
+/conciergerie-senior,Conciergerie senior,services à la personne,Principal,France,8100,3.83,35
+/conciergerie-senior,Conciergerie senior,aide à domicile personne âgée,Principal,France,3600,5.06,59
+/conciergerie-senior,Conciergerie senior,conciergerie pour senior,Secondaire,France,30,1.59,
+/conciergerie-senior,Conciergerie senior,conciergerie seniors,Secondaire,France,20,1.57,0
+/conciergerie-senior,Conciergerie senior,tarif conciergerie senior,Secondaire,France,20,1.6,
+/conciergerie-senior,Conciergerie senior,service de conciergerie pour particulier,Secondaire,France,210,3.09,0
+/conciergerie-senior,Conciergerie senior,conciergerie particulier,Secondaire,France,70,2.24,0
+/conciergerie-senior,Conciergerie senior,conciergerie service à la personne,Secondaire,France,20,0.89,
+/conciergerie-senior,Conciergerie senior,services aux seniors,Secondaire,France,30,2.52,
+/conciergerie-senior,Conciergerie senior,maintien à domicile,Secondaire,France,880,5.05,22
+/conciergerie-senior,Conciergerie senior,homme toutes mains,Secondaire,France,260,1.77,
+/conciergerie-senior,Conciergerie senior,crédit d impot service à la personne,Secondaire,France,880,3.18,
+/conciergerie-senior,Conciergerie senior,service à la personne troyes,Local,France,30,,
+/conciergerie-senior,Conciergerie senior,services à domicile troyes,Local,France,10,,
+/conciergerie-senior,Conciergerie senior,conciergerie senior troyes,Local,France,0,,
+/conciergerie-senior,Conciergerie senior,conciergerie particulier troyes,Local,France,0,,
+/conciergerie-senior,Conciergerie senior,aide ménagère troyes,Local,France,10,,
+/conciergerie-senior,Conciergerie senior,conciergerie troyes,À éviter,France,170,,
+/conciergerie-senior,Conciergerie senior,conciergerie airbnb troyes,À éviter,France,40,,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,aide aux courses personnes agées,Principal,France,170,3.12,0
+/conciergerie-senior/aide-aux-courses,Aide aux courses,aide aux courses,Principal,France,260,3.02,0
+/conciergerie-senior/aide-aux-courses,Aide aux courses,livraison courses à domicile personnes âgées,Secondaire,France,480,1.4,0
+/conciergerie-senior/aide-aux-courses,Aide aux courses,faire les courses pour personnes agées,Secondaire,France,140,1.61,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,aide aux courses à domicile,Secondaire,France,90,2.64,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,tarif aide aux courses,Secondaire,France,140,4.24,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,accompagnement personnes âgées courses rdv,Secondaire,France,50,3.4,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,courses personnes agées,Secondaire,France,70,4.4,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,livraison de courses à domicile,Secondaire,France,1900,2.67,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,aide aux courses troyes,Local,France,0,,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,livraison courses troyes,Local,France,10,,
+/conciergerie-senior/aide-aux-courses,Aide aux courses,livraison course a domicile troyes,Local,France,10,,
+/conciergerie-senior/preparation-repas,Préparation des repas,préparation des repas à domicile,Principal,France,50,3.05,32
+/conciergerie-senior/preparation-repas,Préparation des repas,aide repas à domicile,Principal,France,50,2.4,
+/conciergerie-senior/preparation-repas,Préparation des repas,aide à la préparation des repas,Secondaire,France,30,,
+/conciergerie-senior/preparation-repas,Préparation des repas,repas pour personnes âgées,Secondaire,France,480,2.39,
+/conciergerie-senior/preparation-repas,Préparation des repas,aide à domicile repas,Secondaire,France,50,4.34,
+/conciergerie-senior/preparation-repas,Préparation des repas,chef a domicile troyes,Local,France,20,,
+/conciergerie-senior/preparation-repas,Préparation des repas,chef à domicile troyes,Local,France,20,,
+/conciergerie-senior/preparation-repas,Préparation des repas,repas à domicile troyes,Local,France,10,,
+/conciergerie-senior/preparation-repas,Préparation des repas,cuisinier à domicile troyes,À éviter,France,0,,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,garde de nuit personne âgée,Principal,France,320,3.24,0
+/conciergerie-senior/presence-de-nuit,Présence de nuit,garde de nuit à domicile,Principal,France,390,3.48,0
+/conciergerie-senior/presence-de-nuit,Présence de nuit,garde personne âgée nuit particulier,Secondaire,France,480,3.6,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,tarif garde de nuit personne âgée,Secondaire,France,170,2.21,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,tarif présence de nuit à domicile,Secondaire,France,320,2.06,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,garde de nuit à domicile tarif,Secondaire,France,90,2.25,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,garde malade de nuit,Secondaire,France,210,3.92,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,recherche garde de nuit chez particulier,Secondaire,France,260,2.72,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,présence de nuit à domicile,Secondaire,France,30,6.23,39
+/conciergerie-senior/presence-de-nuit,Présence de nuit,présence de nuit personne âgée,Secondaire,France,30,3.43,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,garde de nuit troyes,Local,France,0,,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,garde de nuit personne âgée troyes,Local,France,0,,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,présence de nuit troyes,Local,France,0,,
+/conciergerie-senior/presence-de-nuit,Présence de nuit,auxiliaire de vie de nuit,À éviter,France,720,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,aide ménagère personne âgée,Principal,France,480,3.51,18
+/conciergerie-senior/menage-repassage,Ménage et repassage,aide ménagère à domicile,Principal,France,1900,5.49,16
+/conciergerie-senior/menage-repassage,Ménage et repassage,aide ménagère,Secondaire,France,6600,4.67,12
+/conciergerie-senior/menage-repassage,Ménage et repassage,ménage et repassage,Secondaire,France,590,3.94,
+/conciergerie-senior/menage-repassage,Ménage et repassage,repassage à domicile,Secondaire,France,1000,3.49,0
+/conciergerie-senior/menage-repassage,Ménage et repassage,aide ménagère senior,Secondaire,France,90,5.03,
+/conciergerie-senior/menage-repassage,Ménage et repassage,aide ménagère retraité,Secondaire,France,40,3.47,
+/conciergerie-senior/menage-repassage,Ménage et repassage,tarif aide ménagère à domicile,Secondaire,France,720,1.96,
+/conciergerie-senior/menage-repassage,Ménage et repassage,aide au ménage personne âgée,Secondaire,France,480,3.51,
+/conciergerie-senior/menage-repassage,Ménage et repassage,femme de ménage troyes,Local,France,70,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,ménage troyes,Local,France,70,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,menage a domicile troyes,Local,France,30,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,aide ménagère troyes,Local,France,10,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,repassage troyes,Local,France,10,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,repassage à domicile troyes,Local,France,10,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,shiva troyes,À éviter,France,210,,
+/conciergerie-senior/menage-repassage,Ménage et repassage,entreprise de nettoyage troyes,À éviter,France,90,,
+/conciergerie-senior/lavage-vitres,Lavage de vitres,nettoyage de vitres à domicile,Principal,France,390,3.42,0
+/conciergerie-senior/lavage-vitres,Lavage de vitres,lavage de vitres à domicile,Principal,France,140,2.98,0
+/conciergerie-senior/lavage-vitres,Lavage de vitres,laveur de vitres particulier,Secondaire,France,720,2.95,0
+/conciergerie-senior/lavage-vitres,Lavage de vitres,nettoyage vitres particulier,Secondaire,France,590,2.71,0
+/conciergerie-senior/lavage-vitres,Lavage de vitres,tarif nettoyage vitres particulier,Secondaire,France,720,2.21,
+/conciergerie-senior/lavage-vitres,Lavage de vitres,lavage vitres particuliers,Secondaire,France,320,2.84,
+/conciergerie-senior/lavage-vitres,Lavage de vitres,laveur de vitres à domicile,Secondaire,France,110,4.28,
+/conciergerie-senior/lavage-vitres,Lavage de vitres,nettoyage vitres véranda,Secondaire,France,140,3.36,
+/conciergerie-senior/lavage-vitres,Lavage de vitres,lavage de vitres troyes,Local,France,0,,
+/conciergerie-senior/lavage-vitres,Lavage de vitres,nettoyage vitres troyes,Local,France,0,,
+/conciergerie-senior/lavage-vitres,Lavage de vitres,laveur de vitres troyes,Local,France,0,,
+/conciergerie-senior/jardinage,Jardinage,aide jardinage personnes âgées,Principal,France,720,1.42,3
+/conciergerie-senior/jardinage,Jardinage,aide au jardinage,Principal,France,320,1.64,5
+/conciergerie-senior/jardinage,Jardinage,service à la personne jardinage,Secondaire,France,1600,1.3,18
+/conciergerie-senior/jardinage,Jardinage,jardinage à domicile,Secondaire,France,1300,1.91,4
+/conciergerie-senior/jardinage,Jardinage,jardinier à domicile,Secondaire,France,1300,1.91,
+/conciergerie-senior/jardinage,Jardinage,petits travaux de jardinage,Secondaire,France,170,1.21,5
+/conciergerie-senior/jardinage,Jardinage,aide au jardinage à domicile,Secondaire,France,170,1.36,
+/conciergerie-senior/jardinage,Jardinage,jardinage crédit d'impôt,Secondaire,France,110,1.78,
+/conciergerie-senior/jardinage,Jardinage,jardinier à domicile tarif,Secondaire,France,480,1.09,
+/conciergerie-senior/jardinage,Jardinage,jardinage troyes,Local,France,70,,
+/conciergerie-senior/jardinage,Jardinage,jardinier troyes,Local,France,30,,
+/conciergerie-senior/jardinage,Jardinage,entretien jardin troyes,Local,France,10,,
+/conciergerie-senior/jardinage,Jardinage,aide jardinage troyes,Local,France,0,,
+/conciergerie-senior/jardinage,Jardinage,paysagiste troyes,À éviter,France,320,,
+/conciergerie-senior/jardinage,Jardinage,espace vert troyes,À éviter,France,30,,
+/conciergerie-senior/livraison-repas,Livraison de repas,portage de repas à domicile,Principal,France,2900,2.11,13
+/conciergerie-senior/livraison-repas,Livraison de repas,livraison repas à domicile personnes âgées,Principal,France,1600,1.81,6
+/conciergerie-senior/livraison-repas,Livraison de repas,repas à domicile personnes âgées,Secondaire,France,720,2.28,17
+/conciergerie-senior/livraison-repas,Livraison de repas,portage de repas,Secondaire,France,880,2.15,43
+/conciergerie-senior/livraison-repas,Livraison de repas,portage de repas à domicile tarifs,Secondaire,France,1600,1.63,
+/conciergerie-senior/livraison-repas,Livraison de repas,repas à domicile personne âgée prix,Secondaire,France,590,1.73,
+/conciergerie-senior/livraison-repas,Livraison de repas,repas a domicile senior,Secondaire,France,480,1.8,
+/conciergerie-senior/livraison-repas,Livraison de repas,repas livrés à domicile personnes âgées,Secondaire,France,170,2.35,
+/conciergerie-senior/livraison-repas,Livraison de repas,portage de repas à domicile ccas,Secondaire,France,880,1.6,
+/conciergerie-senior/livraison-repas,Livraison de repas,livraison de repas à domicile personnes âgées troyes,Local,France,20,,
+/conciergerie-senior/livraison-repas,Livraison de repas,livraison repas à domicile troyes,Local,France,20,,
+/conciergerie-senior/livraison-repas,Livraison de repas,livraison repas a domicile troyes,Local,France,20,,
+/conciergerie-senior/livraison-repas,Livraison de repas,portage de repas troyes,Local,France,0,,
+/conciergerie-senior/livraison-repas,Livraison de repas,repas a domicile troyes,Local,France,10,,
+/conciergerie-senior/livraison-repas,Livraison de repas,livraison repas troyes,Local,France,40,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,transport personnes âgées,Principal,France,390,2.37,0
+/conciergerie-senior/transport-accompagne,Transport accompagné,accompagnement personnes âgées en voiture,Principal,France,390,1.92,0
+/conciergerie-senior/transport-accompagne,Transport accompagné,transport accompagné,Secondaire,France,40,3.76,42
+/conciergerie-senior/transport-accompagne,Transport accompagné,transport accompagné pour personnes âgées,Secondaire,France,30,1.52,
+/conciergerie-senior/transport-accompagne,Transport accompagné,accompagnement véhiculé,Secondaire,France,20,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,association transport personnes âgées,Secondaire,France,210,1.94,
+/conciergerie-senior/transport-accompagne,Transport accompagné,taxi pour personnes âgées,Secondaire,France,90,1.59,
+/conciergerie-senior/transport-accompagne,Transport accompagné,aide transport personne agée,Secondaire,France,40,4.71,
+/conciergerie-senior/transport-accompagne,Transport accompagné,service personne accompagnement voiture,Secondaire,France,110,2.37,
+/conciergerie-senior/transport-accompagne,Transport accompagné,sortir plus,Secondaire,France,1900,1.76,0
+/conciergerie-senior/transport-accompagne,Transport accompagné,transport personnes âgées troyes,Local,France,0,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,transport accompagné troyes,Local,France,0,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,taxi conventionné troyes,Local,France,90,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,navette troyes,Local,France,70,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,taxi troyes,À éviter,France,1000,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,tcat troyes,À éviter,France,4400,,
+/conciergerie-senior/transport-accompagne,Transport accompagné,bon de transport pour personnes âgées,À éviter,France,720,,
+/conciergerie-senior/relais-aidants,Relais des aidants,répit aidant,Principal,France,170,1.96,13
+/conciergerie-senior/relais-aidants,Relais des aidants,aide aux aidants,Principal,France,880,1.12,22
+/conciergerie-senior/relais-aidants,Relais des aidants,aide au répit,Secondaire,France,210,2.02,
+/conciergerie-senior/relais-aidants,Relais des aidants,relayage,Secondaire,France,210,6.5,0
+/conciergerie-senior/relais-aidants,Relais des aidants,relayage à domicile,Secondaire,France,70,1.91,
+/conciergerie-senior/relais-aidants,Relais des aidants,baluchonnage,Secondaire,France,590,0.48,2
+/conciergerie-senior/relais-aidants,Relais des aidants,halte répit,Secondaire,France,140,2.87,0
+/conciergerie-senior/relais-aidants,Relais des aidants,garde à domicile personne âgée,Secondaire,France,170,4.38,5
+/conciergerie-senior/relais-aidants,Relais des aidants,garde malade à domicile,Secondaire,France,320,4.05,0
+/conciergerie-senior/relais-aidants,Relais des aidants,relais des aidants,Secondaire,France,70,0.59,
+/conciergerie-senior/relais-aidants,Relais des aidants,temps de répit pour les aidants familiaux,Secondaire,France,110,1.89,
+/conciergerie-senior/relais-aidants,Relais des aidants,aidant personne âgée,Secondaire,France,110,2.21,
+/conciergerie-senior/relais-aidants,Relais des aidants,répit aidant troyes,Local,France,0,,
+/conciergerie-senior/relais-aidants,Relais des aidants,aide aux aidants troyes,Local,France,0,,
+/conciergerie-senior/relais-aidants,Relais des aidants,accueil de jour troyes,Local,France,30,,
+/conciergerie-senior/relais-aidants,Relais des aidants,france alzheimer aube,Local,France,40,,
+/conciergerie-senior/relais-aidants,Relais des aidants,plateforme de répit,À éviter,France,590,,
+/conciergerie-senior/relais-aidants,Relais des aidants,sejour de repit,À éviter,France,320,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",isolement personnes âgées,Principal,France,320,10.72,16
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",solitude personnes âgées,Principal,France,110,10.22,28
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",personne âgée seule,Secondaire,France,50,,0
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",tenir compagnie personnes agees,Secondaire,France,50,2.82,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",rompre la solitude,Secondaire,France,70,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",rompre l'isolement,Secondaire,France,50,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",lutter contre l'isolement des personnes âgées,Secondaire,France,50,4.54,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",visite de convivialité,Secondaire,France,20,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",dame de compagnie à domicile,Secondaire,France,10,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",récit de vie,Secondaire,France,320,2.1,0
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",écrire ses mémoires,Secondaire,France,170,1.4,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",isolement personnes âgées troyes,Local,France,0,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",visite personne âgée troyes,Local,France,0,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",petits frères des pauvres troyes,Local,France,0,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",écrivain public,À éviter,France,4400,,
+/compagnie/conversation-lecture,"Conversation, lecture et écriture",biographe,À éviter,France,1000,,
+/compagnie/promenades-sorties,Promenades et sorties,accompagnement personnes agées,Principal,France,390,2.99,
+/compagnie/promenades-sorties,Promenades et sorties,sorties seniors,Principal,France,260,0.73,5
+/compagnie/promenades-sorties,Promenades et sorties,accompagnement sortie personnes âgées,Secondaire,France,30,1.02,
+/compagnie/promenades-sorties,Promenades et sorties,promenade personne âgée,Secondaire,France,20,2.39,
+/compagnie/promenades-sorties,Promenades et sorties,sortie pour personnes agées,Secondaire,France,30,,
+/compagnie/promenades-sorties,Promenades et sorties,aide promenade personne agee,Secondaire,France,10,2.44,
+/compagnie/promenades-sorties,Promenades et sorties,accompagnement à la marche personne âgée,Secondaire,France,10,,
+/compagnie/promenades-sorties,Promenades et sorties,loisirs seniors,Secondaire,France,70,,
+/compagnie/promenades-sorties,Promenades et sorties,activités pour personnes âgées,Secondaire,France,480,2.22,0
+/compagnie/promenades-sorties,Promenades et sorties,activités seniors troyes,Local,France,30,,
+/compagnie/promenades-sorties,Promenades et sorties,sorties seniors troyes,Local,France,0,,
+/compagnie/promenades-sorties,Promenades et sorties,sortie troyes,Local,France,260,,
+/compagnie/promenades-sorties,Promenades et sorties,que faire à troyes,À éviter,France,880,,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide informatique senior à domicile,Principal,France,390,1.73,0
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide administrative à domicile,Principal,France,260,1.66,0
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide informatique senior,Secondaire,France,210,,0
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide informatique à domicile,Secondaire,France,590,1.78,2
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,cours informatique senior,Secondaire,France,480,5.52,0
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,cours d informatique à domicile pour seniors,Secondaire,France,140,1.68,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,assistance informatique à domicile,Secondaire,France,590,1.74,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide administrative pour particulier,Secondaire,France,1000,1.89,0
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide démarches administratives,Secondaire,France,590,2.37,25
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide administrative pour personnes âgées,Secondaire,France,70,3.5,0
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,assistance administrative à domicile,Secondaire,France,170,1.87,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide papiers administratifs,Secondaire,France,210,,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide numerique personnes agees,Secondaire,France,50,0.38,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide informatique troyes,Local,France,0,,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,aide administrative à domicile troyes,Local,France,0,,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,cours informatique troyes,Local,France,0,,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,france services troyes,Local,France,260,,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,dépannage informatique troyes,À éviter,France,70,,
+/compagnie/aide-informatique-administrative,Aide informatique et administrative,écrivain public,À éviter,France,4400,,
+/compagnie/jeux-de-societe,Jeux de société,jeux de société pour personnes âgées,Principal,France,320,0.11,0
+/compagnie/jeux-de-societe,Jeux de société,jeux de société pour seniors,Principal,France,260,0.17,0
+/compagnie/jeux-de-societe,Jeux de société,jeux pour personnes agées,Secondaire,France,1300,0.26,15
+/compagnie/jeux-de-societe,Jeux de société,jeux pour personnes âgées seules,Secondaire,France,210,0.41,
+/compagnie/jeux-de-societe,Jeux de société,jeux de mémoire pour seniors,Secondaire,France,210,0.13,
+/compagnie/jeux-de-societe,Jeux de société,activités pour personnes âgées,Secondaire,France,480,2.22,0
+/compagnie/jeux-de-societe,Jeux de société,jeux pour seniors,Secondaire,France,480,0.18,
+/compagnie/jeux-de-societe,Jeux de société,atelier mémoire,Secondaire,France,1300,4.56,
+/compagnie/jeux-de-societe,Jeux de société,meilleur jeu de société pour senior,Secondaire,France,90,0.13,
+/compagnie/jeux-de-societe,Jeux de société,jeux de société troyes,Local,France,40,,
+/compagnie/jeux-de-societe,Jeux de société,club de belote troyes,Local,France,0,,
+/compagnie/jeux-de-societe,Jeux de société,activités seniors troyes,Local,France,30,,
+/compagnie/sorties-culturelles,Sorties culturelles,sorties culturelles,Principal,France,590,4,43
+/compagnie/sorties-culturelles,Sorties culturelles,sorties seniors,Principal,France,260,0.73,5
+/compagnie/sorties-culturelles,Sorties culturelles,sorties culturelles seniors,Secondaire,France,0,,
+/compagnie/sorties-culturelles,Sorties culturelles,accompagnement culturel,Secondaire,France,10,,
+/compagnie/sorties-culturelles,Sorties culturelles,loisirs seniors,Secondaire,France,70,,
+/compagnie/sorties-culturelles,Sorties culturelles,sorties amicales seniors,Secondaire,France,140,1.46,
+/compagnie/sorties-culturelles,Sorties culturelles,musée troyes,Local,France,1600,,
+/compagnie/sorties-culturelles,Sorties culturelles,théâtre troyes,Local,France,390,,
+/compagnie/sorties-culturelles,Sorties culturelles,que faire à troyes,Local,France,880,,
+/compagnie/sorties-culturelles,Sorties culturelles,sorties culturelles troyes,Local,France,0,,
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,accompagnement rendez-vous médicaux,Principal,France,140,2.34,0
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,accompagnement personne âgée,Principal,France,260,3.47,27
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,accompagnement personnes âgées courses rdv,Secondaire,France,50,3.4,
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,accompagnement personnes âgées en voiture,Secondaire,France,390,1.92,0
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,accompagnement à domicile personnes agées,Secondaire,France,70,3.52,
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,aide accompagnement personne agée,Secondaire,France,20,0.6,
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,accompagnement rendez-vous médicaux troyes,Local,France,0,,
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,centre hospitalier troyes,Local,France,480,,
+/compagnie/accompagnement-rendez-vous,Accompagnement aux rendez-vous,taxi conventionné troyes,Local,France,90,,

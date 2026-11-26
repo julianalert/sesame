@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { LegalPage, type LegalSection } from "@/components/site/legal-page";
+import { pageMetadata } from "@/lib/seo";
+import { routes, site } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Politique de confidentialité",
+  description: `Quelles données personnelles ${site.name} collecte, pourquoi, pendant combien de temps, et comment exercer vos droits.`,
+  path: routes.privacy,
+});
+
+const responsible = site.legal.company || site.name;
+
+const sections: LegalSection[] = [
+  {
+    title: "Qui est responsable",
+    text: `${responsible} est responsable des données personnelles collectées sur le site ${site.domain}.`,
+  },
+  {
+    title: "Les données collectées",
+    text: "Les informations que vous nous donnez dans le questionnaire et l'espace client : nom, téléphone, e-mail, ville de résidence, services souhaités et, lorsque la demande concerne une autre personne, le prénom de cette personne. Nous ne demandons aucune information médicale.",
+  },
+  {
+    title: "À quoi elles servent",
+    text: "À répondre à votre demande, organiser les rencontres et les interventions, et gérer votre formule. Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité tierce.",
+  },
+  {
+    title: "Sur quelle base",
+    text: "Votre consentement lorsque vous nous envoyez une demande, puis l'exécution du contrat qui nous lie lorsque vous devenez client.",
+  },
+  {
+    title: "Pendant combien de temps",
+    text: "Tant que dure votre relation avec nous, puis pendant la durée exigée par la loi. Si votre demande reste sans suite, nous supprimons vos données sur simple demande et, à défaut, au plus tard trois ans après notre dernier contact.",
+  },
+  {
+    title: "Vos droits",
+    text: "Vous pouvez demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en nous contactant aux coordonnées indiquées sur cette page. Vous pouvez aussi déposer une réclamation auprès de la CNIL (cnil.fr).",
+  },
+  {
+    title: "Cookies",
+    text: "Nous utilisons uniquement le cookie nécessaire pour maintenir votre connexion à l'espace client. Aucun cookie publicitaire ni de mesure d'audience n'est déposé.",
+  },
+];
+
+export default function PrivacyPage() {
+  return <LegalPage title="Politique de confidentialité" sections={sections} />;
+}

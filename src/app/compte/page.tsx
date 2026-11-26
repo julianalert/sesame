@@ -1,0 +1,259 @@
+import { routes } from "@/lib/site";
+import { CalendarDays, MapPin, UserRound } from "lucide-react";
+import { PreferencesForm, RequestForm } from "@/components/account/forms";
+import { ButtonLink } from "@/components/ui/button";
+import { Badge, Card, Eyebrow, Notice, type BadgeTone } from "@/components/ui/primitives";
+import { formatDate, formatDateTime, formatDuration, formatPrice, monthStartIso, t } from "@/i18n/format";
+import { dict, type Dictionary } from "@/i18n/get-dictionary";
+import { requireUser } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import type { AccountRecord, EncounterStatus, PlanStatus } from "@/lib/types";
+
+const planTone: Record<PlanStatus, BadgeTone> = { active: "success", paused: "warning", cancelled: "neutral" };
+const encounterTone: Record<EncounterStatus, BadgeTone> = {
+  scheduled: "primary",
+  completed: "success",
+  cancelled_client: "neutral",
+  cancelled_team: "warning",
+};
+
+type Encounter = NonNullable<AccountRecord["encounters"]>[number];
+
+/** Splits encounters around the current moment and counts this month's credits. */
+function summarize(encounters: Encounter[]) {
+  const now = Date.now();
+  const monthStart = new Date(monthStartIso()).getTime();
+  const upcoming = encounters
+    .filter((e) => e.status === "scheduled" && new Date(e.starts_at).getTime() >= now)
+    .reverse();
+  const past = encounters.filter((e) => !upcoming.includes(e));
+  const used = encounters.filter(
+    (e) =>
+      (e.status === "scheduled" || e.status === "completed") && new Date(e.starts_at).getTime() >= monthStart,
+  ).length;
+  return { upcoming, past, next: upcoming[0] as Encounter | undefined, used };
+}
+
+function EncounterItem({ e, dict }: { e: Encounter; dict: Dictionary }) {
+  return (
+    <li className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-4">
+      <div>
+        <p className="text-lg font-semibold text-navy">{formatDateTime(e.starts_at)}</p>
+        <p className="text-base text-muted-foreground">
+          {[e.activity, e.companion_name && t(dict.account.with, { name: e.companion_name }), e.meeting_place]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      </div>
+      <Badge tone={encounterTone[e.status]} className="text-sm">
+        {dict.account.encounterStatus[e.status]}
+      </Badge>
+    </li>
+  );
+}
+
+function ClientRecord({ record, dict }: { record: AccountRecord; dict: Dictionary }) {
+  const a = dict.account;
+  const mine = record.relation === "beneficiary";
+  const encounters = record.encounters;
+  const { upcoming, past, next, used } = summarize(encounters ?? []);
+  const regular = record.plan === "subscription";
+
+  return (
+    <section className="space-y-6">
+      <Eyebrow>{mine ? a.relation.beneficiary : t(a.relation.payer, { name: record.full_name })}</Eyebrow>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="p-6">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-base text-muted-foreground">{a.plan}</p>
+              <p className="text-2xl font-semibold text-navy">{a.planNames[record.plan]}</p>
+            </div>
+            {record.plan !== "none" && (
+              <Badge tone={planTone[record.plan_status]} className="text-sm">
+                {a.planStatus[record.plan_status]}
+              </Badge>
+            )}
+          </div>
+          <dl className="mt-5 space-y-3 text-base">
+            {regular && record.frequency && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">{a.frequency}</dt>
+                <dd className="text-right font-semibold text-navy">{dict.quiz.rhythm.options[record.frequency]}</dd>
+              </div>
+            )}
+            {regular && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">{a.duration}</dt>
+                <dd className="font-semibold text-navy">{formatDuration(record.encounter_minutes)}</dd>
+              </div>
+            )}
+            {regular && record.monthly_price !== null && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">{a.price}</dt>
+                <dd className="font-semibold text-navy">{formatPrice(record.monthly_price)}</dd>
+              </div>
+            )}
+            {encounters && regular && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted-foreground">{a.credits}</dt>
+                <dd className="font-semibold text-navy">{used}</dd>
+              </div>
+            )}
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted-foreground">{a.companion}</dt>
+              <dd className="text-right font-semibold text-navy">
+                {record.companion?.full_name ?? a.companionPending}
+              </dd>
+            </div>
+          </dl>
+          {record.companion?.bio && (
+            <p className="mt-4 flex gap-2.5 border-t border-border pt-4 text-base text-muted-foreground">
+              <UserRound className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
+              {record.companion.bio}
+            </p>
+          )}
+        </Card>
+
+        <Card className="p-6">
+          <p className="text-base text-muted-foreground">{a.next}</p>
+          {!encounters ? (
+            <p className="mt-2 text-lg text-navy">{t(a.notShared, { name: record.full_name })}</p>
+          ) : next ? (
+            <>
+              <p className="mt-1 flex items-start gap-2.5 text-2xl font-semibold leading-snug text-navy">
+                <CalendarDays className="mt-1.5 size-5 shrink-0 text-primary" aria-hidden />
+                <span>{formatDateTime(next.starts_at)}</span>
+              </p>
+              <p className="mt-3 text-lg text-navy">
+                {[next.activity, next.companion_name && t(a.with, { name: next.companion_name })]
+                  .filter(Boolean)
+                  .join(" ")}
+              </p>
+              {next.meeting_place && (
+                <p className="mt-1 flex items-center gap-2 text-base text-muted-foreground">
+                  <MapPin className="size-4 shrink-0" aria-hidden />
+                  {next.meeting_place}
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="mt-2 text-lg text-navy">{a.noNext}</p>
+          )}
+        </Card>
+      </div>
+
+      {encounters && (
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card className="p-6">
+            <h2 className="text-xl font-semibold text-navy">{a.upcoming}</h2>
+            {upcoming.length ? (
+              <ul className="mt-2 divide-y divide-border">
+                {upcoming.map((e) => (
+                  <EncounterItem key={e.id} e={e} dict={dict} />
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-base text-muted-foreground">{a.noNext}</p>
+            )}
+          </Card>
+          <Card className="p-6">
+            <h2 className="text-xl font-semibold text-navy">{a.past}</h2>
+            {past.length ? (
+              <ul className="mt-2 divide-y divide-border">
+                {past.slice(0, 8).map((e) => (
+                  <EncounterItem key={e.id} e={e} dict={dict} />
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-base text-muted-foreground">{a.noPast}</p>
+            )}
+          </Card>
+        </div>
+      )}
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card className="p-6">
+          <h2 className="text-xl font-semibold text-navy">{a.request.title}</h2>
+          <p className="mb-5 mt-1 text-base text-muted-foreground">{a.request.lead}</p>
+          <RequestForm clientId={record.id} copy={a.request} genericError={dict.common.genericError} />
+          {record.requests.length > 0 && (
+            <div className="mt-7 border-t border-border pt-5">
+              <h3 className="text-lg font-semibold text-navy">{a.request.list}</h3>
+              <ul className="mt-2 divide-y divide-border">
+                {record.requests.map((r) => (
+                  <li key={r.id} className="flex items-start justify-between gap-4 py-3">
+                    <div>
+                      <p className="font-semibold text-navy">{a.request.kinds[r.kind]}</p>
+                      <p className="text-base text-muted-foreground">
+                        {[formatDate(r.created_at), r.preferred_time, r.message].filter(Boolean).join(" · ")}
+                      </p>
+                    </div>
+                    <Badge tone={r.status === "open" ? "warning" : "success"}>{a.request.status[r.status]}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Card>
+
+        {mine && record.details && (
+          <Card className="p-6">
+            <h2 className="mb-5 text-xl font-semibold text-navy">{a.prefs.title}</h2>
+            <PreferencesForm
+              clientId={record.id}
+              details={record.details}
+              shareWithPayer={record.share_with_payer}
+              copy={a.prefs}
+              genericError={dict.common.genericError}
+            />
+          </Card>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default async function AccountPage() {
+  const user = await requireUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("ladoalado_my_account");
+  const records = (data ?? []) as AccountRecord[];
+  const displayName = records.find((r) => r.relation === "beneficiary")?.full_name.split(/\s+/)[0] ?? user.email;
+
+  return (
+    <div className="space-y-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-3xl font-semibold text-navy sm:text-4xl">
+          {t(dict.account.greeting, { name: displayName })}
+        </h1>
+        {user.role === "staff" && (
+          <ButtonLink href={routes.admin} variant="outline">
+            {dict.account.staffLink}
+          </ButtonLink>
+        )}
+      </div>
+
+      {error && (
+        <Notice tone="danger" role="alert">
+          {dict.common.genericError}
+        </Notice>
+      )}
+
+      {!error && records.length === 0 && (
+        <Card className="p-7 sm:p-9">
+          <h2 className="text-2xl font-semibold text-navy">{dict.account.empty.title}</h2>
+          <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted-foreground">{dict.account.empty.text}</p>
+          <ButtonLink href={routes.start} className="mt-6">
+            {dict.nav.cta}
+          </ButtonLink>
+        </Card>
+      )}
+
+      {records.map((record) => (
+        <ClientRecord key={record.id} record={record} dict={dict} />
+      ))}
+    </div>
+  );
+}
