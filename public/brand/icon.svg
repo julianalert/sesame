@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sésame">
-  <rect width="512" height="512" rx="113" fill="#006cd8"/>
-  <g transform="translate(76.8 76.8) scale(14.9333)" fill="#fff">
-    <circle cx="8" cy="7.5" r="2.6"/>
-    <circle cx="16" cy="7.5" r="2.6" opacity=".72"/>
-    <path d="M3.5 19c0-3.6 1.9-6 4.5-6s4.5 2.4 4.5 6v.5h-9z"/>
-    <path d="M11.5 19c0-3.6 1.9-6 4.5-6s4.5 2.4 4.5 6v.5h-9z" opacity=".72"/>
-  </g>
-</svg>

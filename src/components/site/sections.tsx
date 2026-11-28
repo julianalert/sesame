@@ -486,7 +486,7 @@ export function Local() {
             <ArrowRight aria-hidden />
           </ButtonLink>
           <p className="mt-4 text-base text-muted-foreground">
-            Vous habitez un peu plus loin dans l&apos;{area.department} ? Dites-le-nous.
+            Vous habitez un peu plus loin dans l&apos;{area.department} ? Dites-le-nous, on s&apos;arrange.
           </p>
         </div>
         <figure>

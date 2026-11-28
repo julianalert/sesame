@@ -395,7 +395,7 @@ export function AreaSection({
       id="zone-title"
       eyebrow="Zone d'intervention"
       title={title}
-      lead={`Nous nous déplaçons dans tous les quartiers ${area.of} et dans les communes voisines. Vous habitez un peu plus loin dans l'${area.department} ? Dites-le-nous.`}
+      lead={`Nous nous déplaçons dans tous les quartiers ${area.of} et dans les communes voisines. Vous habitez un peu plus loin dans l'${area.department} ? Dites-le-nous, on s'arrange.`}
     />
   );
   const districts = (

@@ -73,7 +73,7 @@ export function localBusinessLd() {
     name: site.name,
     description: area.description,
     url: site.url,
-    logo: absoluteUrl("/brand/icon-512-rounded.png"),
+    logo: absoluteUrl("/brand/icon-sesame.png"),
     image: absoluteUrl(defaultOgImage.url),
     slogan: site.slogan,
     address: {

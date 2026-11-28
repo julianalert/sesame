@@ -106,6 +106,13 @@ the script: pictures that look like a real photo shoot in Troyes, bright and
 warm, nobody posing, nothing that looks like care. The people helped are not
 all old: some pictures show an adult in a wheelchair, someone with an arm in a
 cast, a household at work. `hero-compagnie` is the reference for the mood.
+
+## Logo and icons
+
+The logo and the icon are in `public/brand`. The wordmark is drawn inline by
+`src/components/ui/logo.tsx`, from the outline copied into `logo-path.ts`.
+`node scripts/generate-icons.mjs` rebuilds the favicon and the home-screen
+icons in `src/app` from `public/brand/icon-sesame.png`.
 After changing a picture, update its `alt` where it is used (`services.ts`,
 `offers.ts`, `audiences.ts`, the home hero in `sections.tsx`).
 

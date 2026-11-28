@@ -1,16 +1,17 @@
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
+import { logoPath, logoViewBox } from "./logo-path";
 
-/** The lowercase wordmark, on its own. */
-export function Logo({ tone = "onNavy" }: { tone?: "onNavy" | "onLight" }) {
+/** The wordmark, drawn inline so it takes the colour of the bar it sits on. */
+export function Logo({ tone = "onNavy", className }: { tone?: "onNavy" | "onLight"; className?: string }) {
   return (
-    <span
-      className={cn(
-        "block truncate text-2xl font-extrabold lowercase tracking-tight",
-        tone === "onNavy" ? "text-white" : "text-navy",
-      )}
+    <svg
+      viewBox={logoViewBox}
+      role="img"
+      aria-label={site.name}
+      className={cn("block h-7 w-auto sm:h-8", tone === "onNavy" ? "text-white" : "text-navy", className)}
     >
-      {site.name}
-    </span>
+      <path d={logoPath} fill="currentColor" fillRule="evenodd" />
+    </svg>
   );
 }
