@@ -3,7 +3,7 @@ import { ArrowRight, X } from "lucide-react";
 import { Card, Container, SectionHeading } from "@/components/ui/primitives";
 import { compagnie } from "@/content/compagnie";
 import { getAudience } from "@/content/audiences";
-import { afterTaxCredit, euros, taxCredit } from "@/content/home";
+import { taxCredit } from "@/content/home";
 import { offerPath, offers } from "@/content/offers";
 import { pillarOf, relatedServices, servicePath, type Service } from "@/content/services";
 import { area } from "@/content/troyes";
@@ -20,6 +20,7 @@ import {
   LimitsNote,
   PageHero,
   Prose,
+  TaxCreditPrice,
 } from "./blocks";
 import { offerIcons } from "./icons";
 
@@ -81,7 +82,7 @@ export function ServicePage({ service }: { service: Service }) {
             ? "Sur demande : parlons-en d'abord."
             : concierge
               ? "Devis gratuit, sans engagement."
-              : `${euros(site.prices.hourly)} de l'heure, soit ${afterTaxCredit(site.prices.hourly)} après crédit d'impôt.`
+              : <TaxCreditPrice amount={site.prices.hourly} unit="de l'heure, après crédit d'impôt." />
         }
         image={service.image}
       />

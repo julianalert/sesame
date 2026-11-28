@@ -20,10 +20,11 @@ import {
   ImageHero,
   Prose,
   Steps,
+  TaxCreditPrice,
 } from "./blocks";
 import { sectionIds } from "./header";
 import { offerIcons } from "./icons";
-import { Audiences } from "./sections";
+import { Audiences, Guarantees } from "./sections";
 
 export function offerMeta(offer: Offer) {
   return { title: offer.title, description: offer.description, path: offerPath(offer) };
@@ -135,7 +136,16 @@ export function OfferPage({ offer }: { offer: Offer }) {
           </div>
           <Card className="self-start border-primary p-7 ring-1 ring-primary">
             <p className="font-mono text-sm font-medium text-primary">TARIF</p>
-            <h2 className="mt-3 text-2xl font-semibold leading-snug text-navy">{pricing.headline}</h2>
+            {pricing.price ? (
+              <h2 className="mt-3">
+                {pricing.price.prefix && (
+                  <span className="mb-1 block text-base font-medium text-muted-foreground">{pricing.price.prefix}</span>
+                )}
+                <TaxCreditPrice amount={pricing.price.amount} unit={`${pricing.price.unit}, après crédit d'impôt`} size="card" />
+              </h2>
+            ) : (
+              <h2 className="mt-3 text-2xl font-semibold leading-snug text-navy">{pricing.headline}</h2>
+            )}
             <CheckList items={pricing.lines} className="mt-5 [&_li]:text-base" />
             <ButtonLink href={cta.href} className="mt-7 w-full">
               {cta.label}
@@ -149,6 +159,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
         </Container>
       </section>
 
+      <Guarantees />
       <AreaSection map title={`${offer.name} : où nous intervenons autour ${area.of}`} />
 
       <section aria-labelledby="others-title" className="border-b border-border">

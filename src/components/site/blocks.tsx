@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, ChevronRight, Info, MapPin } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, Card, Container, Eyebrow, SectionHeading, Slogan } from "@/components/ui/primitives";
+import { afterTaxCredit, euros } from "@/content/home";
 import type { Faq, Service } from "@/content/services";
 import { area } from "@/content/troyes";
 import { cn } from "@/lib/cn";
@@ -62,7 +63,7 @@ export function ImageHero({
   lead: string;
   cta: { label: string; href: string };
   secondary?: { label: string; href: string };
-  note?: string;
+  note?: ReactNode;
   image: { src: string; alt: string };
   /** Which part of the photograph stays in view, on wide screens and on phones. */
   focus?: string;
@@ -99,7 +100,7 @@ export function ImageHero({
           {note && (
             <p className="mt-5 flex items-center gap-2 text-base text-navy/80">
               <Check className="size-5 shrink-0 text-primary" aria-hidden />
-              {note}
+              <span>{note}</span>
             </p>
           )}
         </div>
@@ -128,7 +129,7 @@ export function PageHero({
   lead: string;
   cta: { label: string; href: string };
   secondary?: { label: string; href: string };
-  note?: string;
+  note?: ReactNode;
   image?: { src: string; alt: string };
   /** Shown in place of the picture when there is none. */
   aside?: ReactNode;
@@ -156,7 +157,7 @@ export function PageHero({
           {note && (
             <p className="mt-5 flex items-center gap-2 text-base text-navy/80">
               <Check className="size-5 shrink-0 text-primary" aria-hidden />
-              {note}
+              <span>{note}</span>
             </p>
           )}
         </div>
@@ -176,6 +177,41 @@ export function PageHero({
         )}
       </Container>
     </section>
+  );
+}
+
+/**
+ * A price said twice: what is charged, struck through, then what it costs once
+ * the tax credit has come back. Screen readers hear which is which, and the
+ * text around it must say that the second one is after the tax credit, so the
+ * struck price is never read as a discount.
+ */
+export function TaxCreditPrice({
+  amount,
+  unit,
+  size = "inline",
+  className,
+}: {
+  amount: number;
+  /** "de l'heure", "/mois". */
+  unit?: string;
+  /** `inline` sits in a sentence, `card` heads a price card. */
+  size?: "inline" | "card";
+  className?: string;
+}) {
+  const card = size === "card";
+  return (
+    <span className={cn(card ? "flex flex-wrap items-baseline gap-x-2.5 gap-y-1" : "whitespace-nowrap", className)}>
+      <s className={cn("text-muted-foreground decoration-[1.5px]", card && "text-2xl font-medium")}>
+        <span className="sr-only">Prix avant crédit d&apos;impôt : </span>
+        {euros(amount)}
+      </s>{" "}
+      <strong className={cn("text-navy", card ? "text-5xl font-semibold tracking-tight" : "font-semibold")}>
+        <span className="sr-only">Prix après crédit d&apos;impôt : </span>
+        {afterTaxCredit(amount)}
+      </strong>
+      {unit && <span className={cn(card && "text-lg text-muted-foreground")}> {unit}</span>}
+    </span>
   );
 }
 

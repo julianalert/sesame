@@ -53,12 +53,20 @@ export function generalFaq(): Faq[] {
     area.faq[0],
     { q: "Combien ça coûte ?", a: priceAnswer() },
     {
+      q: "Y a-t-il des frais en plus du prix affiché ?",
+      a: "Non. Il n'y a ni frais de dossier, ni frais d'inscription : vous payez le temps passé avec vous, au prix annoncé, et l'aide à domicile fait toujours l'objet d'un devis avant de commencer. Seules vos dépenses personnelles pendant une sortie, comme un café ou un billet d'entrée, restent à votre charge.",
+    },
+    {
       q: "Ai-je droit au crédit d'impôt ?",
       a: `Oui, pour les prestations éligibles. ${site.name} est déclaré organisme de services à la personne : la moitié de ce que vous payez vous revient sous forme de crédit d'impôt, que vous soyez imposable ou non, dans la limite des plafonds en vigueur. Nous vous remettons chaque année l'attestation fiscale à joindre à votre déclaration.`,
     },
     {
       q: `${site.name} propose-t-il des soins ?`,
       a: "Non. Nous sommes un service à la personne non médical : de l'aide à domicile et de la compagnie. Nous n'assurons ni soins, ni toilette, ni aide au lever et au coucher, ni prise de médicaments. Pour ces besoins, nous vous orientons vers un service d'aide et de soins à domicile ou vers votre médecin.",
+    },
+    {
+      q: "Que se passe-t-il si un rendez-vous doit changer ?",
+      a: "Nous vous prévenons à l'avance, par téléphone, et nous vous proposons une autre date. Si la personne qui vient d'habitude est absente, nous ne vous envoyons quelqu'un d'autre qu'avec votre accord.",
     },
     {
       q: "Puis-je arrêter quand je veux ?",
@@ -73,14 +81,26 @@ export function generalFaq(): Faq[] {
   ];
 }
 
-/** Price summary of an offer. */
-export function offerPricing(slug: string): { headline: string; lines: string[] } {
+/** What you pay and what comes back, in one line. */
+const paidLine = (amount: number, per = "") =>
+  `Vous réglez ${euros(amount)}${per}, la moitié vous revient en crédit d'impôt`;
+
+/**
+ * Price summary of an offer. `price` is there when the offer has a listed
+ * price: it is shown struck through, next to what is left after the tax credit.
+ */
+export function offerPricing(slug: string): {
+  price?: { amount: number; unit: string; prefix?: string };
+  headline: string;
+  lines: string[];
+} {
   const { hourly, weekly } = site.prices;
   if (slug === "compagnie-hebdomadaire") {
     return {
+      price: { amount: weekly, unit: "par mois", prefix: "À partir de" },
       headline: `À partir de ${euros(weekly)} par mois`,
       lines: [
-        `Soit ${afterTaxCredit(weekly)} après crédit d'impôt`,
+        paidLine(weekly, " par mois"),
         "Une rencontre d'une heure chaque semaine",
         "Toujours la même personne",
         "Le jour et l'heure qui vous conviennent",
@@ -90,10 +110,14 @@ export function offerPricing(slug: string): { headline: string; lines: string[] 
   }
   if (slug === "compagnie-ponctuelle") {
     return {
+      price: { amount: hourly, unit: "de l'heure" },
       headline: `${euros(hourly)} de l'heure`,
       lines: [
-        `Soit ${afterTaxCredit(hourly)} après crédit d'impôt`,
-       "Une visite d'une à trois heures", "L'activité qui vous fait envie", "Sans abonnement ni engagement"],
+        paidLine(hourly, " de l'heure"),
+        "Une visite d'une à trois heures",
+        "L'activité qui vous fait envie",
+        "Sans abonnement ni engagement",
+      ],
     };
   }
   return {

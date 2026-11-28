@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import { CtaBand, FaqSection } from "@/components/site/blocks";
 import { sectionIds } from "@/components/site/header";
-import { Audiences, Hero, HowItWorks, Local, Offers, Pricing, TrustRow } from "@/components/site/sections";
+import {
+  Audiences,
+  Guarantees,
+  Hero,
+  HowItWorks,
+  Local,
+  Needs,
+  Offers,
+  Pricing,
+  TrustRow,
+} from "@/components/site/sections";
 import { closing, generalFaq } from "@/content/home";
 import { faqLd, JsonLd, localBusinessLd, websiteLd } from "@/lib/seo";
 
@@ -15,8 +25,10 @@ export default function HomePage() {
       <JsonLd data={[localBusinessLd(), websiteLd(), faqLd(faq)]} />
       <Hero />
       <TrustRow />
+      <Needs />
       <Offers />
       <Audiences />
+      <Guarantees />
       {/* Hidden for now, still in sections.tsx: <Activities />, <Concierge /> and <Families />. */}
       <Local />
       <HowItWorks />

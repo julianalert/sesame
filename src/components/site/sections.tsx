@@ -7,19 +7,27 @@ import {
   BadgePercent,
   Bandage,
   CalendarCheck,
+  CalendarClock,
   Check,
   Clock3,
+  Coffee,
   Gift,
+  HandHeart,
   HeartHandshake,
+  House,
   MapPin,
+  PhoneCall,
+  ReceiptText,
+  TrainFront,
   UserRoundCheck,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { Card, Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
+import { Badge, Card, Container, Eyebrow, SectionHeading } from "@/components/ui/primitives";
 import { publics } from "@/content/audiences";
 import { compagnie } from "@/content/compagnie";
-import { afterTaxCredit, euros, taxCredit } from "@/content/home";
+import { euros, taxCredit } from "@/content/home";
 import { offerPath, offers, type OfferSlug } from "@/content/offers";
 import { getService, servicePath, servicesIn, type ServiceSlug } from "@/content/services";
 import { area } from "@/content/troyes";
@@ -27,7 +35,7 @@ import { cn } from "@/lib/cn";
 import { startHref } from "@/lib/links";
 import { routes, site } from "@/lib/site";
 import { AreaMap } from "./area-map";
-import { ActivityCards, ImageHero, Prose, ServiceCards, Steps } from "./blocks";
+import { ActivityCards, ImageHero, Prose, ServiceCards, Steps, TaxCreditPrice } from "./blocks";
 import { sectionIds } from "./header";
 import { offerIcons } from "./icons";
 
@@ -85,6 +93,140 @@ export function TrustRow() {
             </div>
           </div>
         ))}
+      </Container>
+    </section>
+  );
+}
+
+/**
+ * What brings people to us, in their words: nobody looks for "services à la
+ * personne", they look for a way out of a situation that weighs on them.
+ */
+export function Needs() {
+  const carers = getService("repit-aidants");
+  const situations = [
+    {
+      icon: Coffee,
+      title: "Votre mère vit seule, et les journées sont longues",
+      text: "Une visite chaque semaine, un café en ville, une sortie au marché : quelqu'un qu'elle attend, et qui revient.",
+      link: { label: "La compagnie", href: compagnie.path },
+    },
+    {
+      icon: TrainFront,
+      title: "Vous habitez loin et vous ne pouvez pas passer plus souvent",
+      text: "Nous sommes sur place. Vous faites la demande, nous organisons tout avec votre proche, et vous savez comment ça se passe.",
+      link: { label: "Prendre contact pour un proche", href: startHref({ who: "family" }) },
+    },
+    {
+      icon: House,
+      title: "La maison et le jardin deviennent lourds à tenir",
+      text: "Ménage, repassage, courses, repas, jardin : vous gardez ce que vous aimez faire, nous prenons le reste.",
+      link: { label: "L'aide à domicile", href: offerPath(offers[2]) },
+    },
+    {
+      icon: HandHeart,
+      title: "Vous aidez un proche, et vous avez besoin de souffler",
+      text: "Nous prenons le relais quelques heures, chez lui. Vous partez l'esprit tranquille, et vous revenez reposé.",
+      link: carers ? { label: "Le répit des aidants", href: servicePath(carers) } : { label: "Prendre contact", href: routes.start },
+    },
+  ];
+  return (
+    <section aria-labelledby="needs-title" className="border-b border-border bg-surface">
+      <Container className="py-16 sm:py-20">
+        <SectionHeading
+          id="needs-title"
+          eyebrow="Ce qui vous amène"
+          title="Vous n'avez pas à tout porter seul"
+          lead="On nous appelle rarement pour « des services à la personne ». On nous appelle parce qu'une situation pèse. Peut-être l'une de celles-ci."
+        />
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {situations.map((item) => (
+            <li key={item.title}>
+              <Card className="group relative flex h-full flex-col bg-background p-7 shadow-none transition-colors hover:border-primary/40">
+                <span className="grid size-12 place-items-center rounded-lg bg-accent text-primary">
+                  <item.icon className="size-6" aria-hidden />
+                </span>
+                <h3 className="mt-4 text-xl font-semibold leading-snug text-navy">{item.title}</h3>
+                <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">{item.text}</p>
+                <p className="mt-4 text-base font-semibold text-primary">
+                  <Link href={item.link.href} className="inline-flex items-center gap-2 after:absolute after:inset-0 group-hover:underline">
+                    {item.link.label}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+/**
+ * Our commitments, each set against what people most often reproach home-help
+ * services with. No company is named, and nothing here is a quotation.
+ */
+export function Guarantees() {
+  const items = [
+    {
+      icon: UserRoundCheck,
+      complaint: "Un visage différent à chaque passage, et tout à réexpliquer.",
+      title: "La même personne à chaque visite",
+      text: "Elle connaît vos habitudes, votre maison, et la façon dont vous aimez que les choses soient faites.",
+    },
+    {
+      icon: CalendarClock,
+      complaint: "Un planning qui change sans que personne ne prévienne.",
+      title: "Un planning tenu, et un appel au moindre changement",
+      text: "Le jour et l'heure se décident avec vous. Si un imprévu nous oblige à les modifier, nous vous prévenons à l'avance et nous vous proposons une autre date.",
+    },
+    {
+      icon: ReceiptText,
+      complaint: "Des frais et des pénalités que l'on découvre sur la facture.",
+      title: "Zéro frais caché",
+      text: "Ni frais de dossier, ni frais d'inscription. Le prix est affiché avant et après crédit d'impôt, et l'aide à domicile commence toujours par un devis.",
+    },
+    {
+      icon: PhoneCall,
+      complaint: "Une agence difficile à joindre dès qu'il y a un imprévu.",
+      title: `Un seul interlocuteur, ${where}`,
+      text: "Vous savez qui appeler. Il connaît votre situation, il vous répond, et il s'occupe du reste.",
+    },
+  ];
+  return (
+    <section aria-labelledby="guarantees-title" className="border-b border-border bg-secondary">
+      <Container className="py-16 sm:py-20">
+        <SectionHeading
+          id="guarantees-title"
+          eyebrow="Nos engagements"
+          title="Ce qui se passe mal ailleurs, et ce que nous faisons à la place"
+          lead="Confier sa maison ou un parent, c'est d'abord une affaire de confiance. Voici les reproches qui reviennent le plus souvent à propos de l'aide à domicile, et ce à quoi nous nous engageons."
+        />
+        <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          {items.map((item) => (
+            <li key={item.title}>
+              <Card className="flex h-full flex-col p-7">
+                <p className="flex gap-3 text-base text-muted-foreground">
+                  <X className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
+                  <span>
+                    <span className="sr-only">Ce qu&apos;on reproche souvent : </span>
+                    {item.complaint}
+                  </span>
+                </p>
+                <div className="mt-5 flex gap-4 border-t border-border pt-5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-accent text-primary">
+                    <item.icon className="size-5" aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="text-xl font-semibold leading-snug text-navy">{item.title}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-muted-foreground">{item.text}</p>
+                  </div>
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -301,9 +443,9 @@ export function Pricing() {
       offer: oneOff,
       tag: "À la demande",
       prefix: null,
-      price: euros(hourly),
+      amount: hourly,
       unit: "de l'heure",
-      note: `Soit ${afterTaxCredit(hourly)} après crédit d'impôt. Une visite d'une à trois heures.`,
+      note: `Vous réglez ${euros(hourly)}, la moitié vous revient en crédit d'impôt. Une visite d'une à trois heures.`,
       features: ["L'activité qui vous fait envie", "Chez vous ou dehors", "Sans abonnement ni engagement"],
       cta: "Réserver une visite",
     },
@@ -311,9 +453,9 @@ export function Pricing() {
       offer: regular,
       tag: "Chaque semaine",
       prefix: "à partir de",
-      price: euros(weekly),
+      amount: weekly,
       unit: "/mois",
-      note: `Soit ${afterTaxCredit(weekly)} après crédit d'impôt. Une heure chaque semaine.`,
+      note: `Vous réglez ${euros(weekly)} par mois, la moitié vous revient en crédit d'impôt. Une heure chaque semaine.`,
       features: ["Toujours la même personne", "Le jour et l'heure qui vous conviennent", "Renouvellement mensuel, sans engagement"],
       cta: "Choisir cette formule",
     },
@@ -321,10 +463,10 @@ export function Pricing() {
       offer: concierge,
       tag: "À la carte",
       prefix: null,
-      price: null,
+      amount: null,
       unit: "",
-      note: "Selon le service, la durée et la fréquence.",
-      features: ["Devis gratuit avant toute intervention", "Service ponctuel ou régulier", "50 % de crédit d'impôt sur les prestations éligibles"],
+      note: "Selon le service, la durée et la fréquence. Le devis vous donne le prix avant et après crédit d'impôt.",
+      features: ["Devis gratuit avant toute intervention", "Service ponctuel ou régulier", "Aucun frais de dossier"],
       cta: "Demander un devis",
     },
   ];
@@ -335,8 +477,8 @@ export function Pricing() {
         <SectionHeading
           id="pricing-title"
           eyebrow={`Nos tarifs ${where}`}
-          title="Des tarifs simples, sans engagement"
-          lead="Prix TTC, avant crédit d'impôt de 50 %. Vous payez le temps passé avec vous, rien d'autre."
+          title="Moitié prix après crédit d'impôt, sans engagement"
+          lead={`${site.name} est déclaré services à la personne : la moitié de ce que vous payez vous revient en crédit d'impôt. Le prix barré est celui que vous réglez, le prix en grand ce qu'il vous coûte vraiment.`}
         />
         <ul className="mt-10 grid gap-6 lg:grid-cols-3">
           {plans.map((plan, i) => {
@@ -349,17 +491,21 @@ export function Pricing() {
                   </p>
                   <h3 className="mt-3 text-2xl font-semibold text-navy">{plan.offer.name}</h3>
                   <p className="mt-1.5 text-base text-muted-foreground">{plan.offer.tagline}</p>
-                  <div className="mt-6 min-h-28 text-navy">
+                  <div className="mt-6 text-navy lg:min-h-48">
                     <p className="h-6 text-base font-medium text-muted-foreground">{plan.prefix}</p>
-                    {plan.price ? (
-                      <p className="mt-1 flex items-baseline gap-1.5">
-                        <span className="text-5xl font-semibold tracking-tight">{plan.price}</span>
-                        <span className="text-lg text-muted-foreground">{plan.unit}</span>
+                    {plan.amount ? (
+                      <p className="mt-1">
+                        <TaxCreditPrice amount={plan.amount} unit={plan.unit} size="card" />
                       </p>
                     ) : (
                       <p className="mt-1 text-5xl font-semibold tracking-tight">Sur devis</p>
                     )}
-                    <p className="mt-2 text-[15px] text-muted-foreground">{plan.note}</p>
+                    <p className="mt-3">
+                      <Badge tone="success" className="px-3 py-1 text-sm">
+                        {plan.amount ? "après 50 % de crédit d'impôt" : "50 % de crédit d'impôt sur les prestations éligibles"}
+                      </Badge>
+                    </p>
+                    <p className="mt-3 text-[15px] text-muted-foreground">{plan.note}</p>
                   </div>
                   <ul className="mt-6 flex-1 space-y-3">
                     {plan.features.map((feature) => (
@@ -384,6 +530,7 @@ export function Pricing() {
         <ul className="mt-6 max-w-3xl space-y-2.5 text-base text-muted-foreground">
           {[
             taxCredit.note,
+            "Aucun frais de dossier ni d'inscription : vous payez le temps passé avec vous, rien d'autre.",
             "Plus d'une heure, ou plusieurs fois par semaine ? Dites-le-nous, nous vous faisons une proposition sur mesure.",
             "Si votre personne référente ne peut pas venir, nous proposons une autre date ou quelqu'un que vous acceptez.",
             "Les cafés, billets et achats pendant les rencontres restent à la charge de la personne accompagnée.",

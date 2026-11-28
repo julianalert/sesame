@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/button";
-import { Card, Container, SectionHeading } from "@/components/ui/primitives";
+import { Badge, Card, Container, SectionHeading } from "@/components/ui/primitives";
 import { compagnie } from "@/content/compagnie";
 import { afterTaxCredit, closing, euros, offerPricing, taxCredit } from "@/content/home";
 import { formulaAnchor, offers } from "@/content/offers";
@@ -18,8 +18,10 @@ import {
   ImageHero,
   Prose,
   Steps,
+  TaxCreditPrice,
 } from "./blocks";
 import { offerIcons } from "./icons";
+import { Guarantees } from "./sections";
 
 /**
  * The companionship page: what it is, the two formulas in full (one-off and
@@ -68,7 +70,7 @@ export function CompagniePage() {
         lead={compagnie.lead}
         cta={{ label: "Prendre contact", href: startHref() }}
         secondary={{ label: "Voir les deux formules", href: "#formules" }}
-        note={`${euros(hourly)} de l'heure, soit ${afterTaxCredit(hourly)} après crédit d'impôt.`}
+        note={<TaxCreditPrice amount={hourly} unit="de l'heure, après crédit d'impôt." />}
         image={compagnie.image}
         mobileFocus="object-[100%_35%]"
       />
@@ -125,7 +127,23 @@ export function CompagniePage() {
                   <div className="space-y-6 self-start">
                     <Card className="border-primary p-7 ring-1 ring-primary">
                       <p className="font-mono text-sm font-medium text-primary">TARIF</p>
-                      <p className="mt-3 text-3xl font-semibold leading-snug text-navy">{pricing.headline}</p>
+                      {pricing.price ? (
+                        <>
+                          {pricing.price.prefix && (
+                            <p className="mt-3 text-base font-medium text-muted-foreground">{pricing.price.prefix}</p>
+                          )}
+                          <p className={pricing.price.prefix ? "mt-1" : "mt-3"}>
+                            <TaxCreditPrice amount={pricing.price.amount} unit={pricing.price.unit} size="card" />
+                          </p>
+                          <p className="mt-3">
+                            <Badge tone="success" className="px-3 py-1 text-sm">
+                              après 50 % de crédit d&apos;impôt
+                            </Badge>
+                          </p>
+                        </>
+                      ) : (
+                        <p className="mt-3 text-3xl font-semibold leading-snug text-navy">{pricing.headline}</p>
+                      )}
                       <CheckList items={pricing.lines} className="mt-5 [&_li]:text-base" />
                       <ButtonLink href={startHref({ offre: offer.slug })} className="mt-7 w-full">
                         Prendre contact
@@ -168,6 +186,7 @@ export function CompagniePage() {
         </Container>
       </section>
 
+      <Guarantees />
       <AreaSection map title={`Compagnie à domicile : où nous intervenons autour ${area.of}`} />
       <FaqSection id="questions" title={`Compagnie ${area.at} : vos questions`} items={faq} />
       <CtaBand {...closing} />
