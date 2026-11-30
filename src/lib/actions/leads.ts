@@ -1,6 +1,7 @@
 "use server";
 
 import { getService } from "@/content/services";
+import { recordEvent } from "@/lib/audience";
 import { computeFit, leadSchema, type Fit } from "@/lib/quiz";
 import { createAdminClient, isAdminConfigured } from "@/lib/supabase/server";
 
@@ -56,5 +57,6 @@ export async function submitLead(input: unknown): Promise<SubmitLeadResult> {
     console.error("submitLead failed:", error.message);
     return { ok: false, error: "server" };
   }
+  await recordEvent({ name: "lead" });
   return { ok: true, fit };
 }

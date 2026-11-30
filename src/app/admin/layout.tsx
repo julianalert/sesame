@@ -17,6 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { path: "/admin/clients", label: nav.clients },
     { path: "/admin/encounters", label: nav.encounters },
     { path: "/admin/companions", label: nav.companions },
+    { path: "/admin/audience", label: nav.audience },
   ];
   return (
     <>

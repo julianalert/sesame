@@ -34,10 +34,11 @@ export async function requestMagicLink(_prev: MagicLinkState, formData: FormData
   return { status: "sent", email };
 }
 
-export async function signOut() {
+/** Signs out. A form may send `to=login` to land on the sign-in page, to use another e-mail. */
+export async function signOut(formData: FormData) {
   if (isSupabaseConfigured) {
     const supabase = await createClient();
     await supabase.auth.signOut();
   }
-  redirect(routes.home);
+  redirect(formData.get("to") === "login" ? routes.login : routes.home);
 }

@@ -1,6 +1,7 @@
 import { routes } from "@/lib/site";
 import { CalendarDays, MapPin, UserRound } from "lucide-react";
 import { PreferencesForm, RequestForm } from "@/components/account/forms";
+import { NoRecord, type PendingLead } from "@/components/account/no-record";
 import { ButtonLink } from "@/components/ui/button";
 import { Badge, Card, Eyebrow, Notice, type BadgeTone } from "@/components/ui/primitives";
 import { formatDate, formatDateTime, formatDuration, formatPrice, monthStartIso, t } from "@/i18n/format";
@@ -220,13 +221,21 @@ export default async function AccountPage() {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("ladoalado_my_account");
   const records = (data ?? []) as AccountRecord[];
-  const displayName = records.find((r) => r.relation === "beneficiary")?.full_name.split(/\s+/)[0] ?? user.email;
+  const firstName = records.find((r) => r.relation === "beneficiary")?.full_name.split(/\s+/)[0];
+
+  // Nothing to show yet: did this person already send a request with this e-mail?
+  let lead: PendingLead | null = null;
+  if (!error && records.length === 0) {
+    const pending = await supabase.rpc("ladoalado_my_lead");
+    if (pending.error) console.error("ladoalado_my_lead failed:", pending.error.message);
+    lead = (pending.data as PendingLead | null) ?? null;
+  }
 
   return (
     <div className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-3xl font-semibold text-navy sm:text-4xl">
-          {t(dict.account.greeting, { name: displayName })}
+          {firstName ? t(dict.account.greeting, { name: firstName }) : dict.account.greetingPlain}
         </h1>
         {user.role === "staff" && (
           <ButtonLink href={routes.admin} variant="outline">
@@ -241,15 +250,7 @@ export default async function AccountPage() {
         </Notice>
       )}
 
-      {!error && records.length === 0 && (
-        <Card className="p-7 sm:p-9">
-          <h2 className="text-2xl font-semibold text-navy">{dict.account.empty.title}</h2>
-          <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted-foreground">{dict.account.empty.text}</p>
-          <ButtonLink href={routes.start} className="mt-6">
-            {dict.nav.cta}
-          </ButtonLink>
-        </Card>
-      )}
+      {!error && records.length === 0 && <NoRecord email={user.email} lead={lead} dict={dict} />}
 
       {records.map((record) => (
         <ClientRecord key={record.id} record={record} dict={dict} />

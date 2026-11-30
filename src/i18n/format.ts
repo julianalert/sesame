@@ -93,3 +93,27 @@ export function formatPrice(amount: number) {
     maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
   }).format(amount);
 }
+
+/** A calendar day ("2026-11-30") as "30 nov.". */
+export function formatDay(day: string) {
+  return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(
+    new Date(`${day}T12:00:00Z`),
+  );
+}
+
+/** Today's date in France, as "2026-11-30". */
+export function todayIso(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: site.timeZone }).format(now);
+}
+
+/** "12 %", "3,4 %". A dash when there is nothing to divide by. */
+export function formatShare(part: number, whole: number) {
+  if (!whole) return "-";
+  return new Intl.NumberFormat(lang, { style: "percent", maximumFractionDigits: part / whole < 0.1 ? 1 : 0 }).format(
+    part / whole,
+  );
+}
+
+export function formatCount(value: number) {
+  return new Intl.NumberFormat(lang).format(value);
+}

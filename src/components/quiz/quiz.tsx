@@ -14,6 +14,7 @@ import {
   methodOptions,
   mobilityOptions,
   offerOptions,
+  quizSteps,
   rhythmOptions,
   timeOptions,
   whoOptions,
@@ -22,15 +23,16 @@ import {
   type Fit,
   type Mobility,
   type OfferChoice,
+  type QuizStep,
   type Rhythm,
   type TimePref,
   type Who,
   type Zone,
 } from "@/lib/quiz";
 import { telHref } from "@/lib/site";
+import { track } from "@/lib/track";
 
-const allSteps = ["who", "offer", "activities", "zone", "mobility", "rhythm", "time", "contact"] as const;
-type Step = (typeof allSteps)[number];
+type Step = QuizStep;
 
 type Category = "compagnie" | "conciergerie";
 /** A service the visitor can tick. Passed in by the page so the content files stay on the server. */
@@ -135,8 +137,16 @@ export function Quiz({
 
   // A one-off visit has no rhythm to choose.
   const oneOff = answers.offer === "compagnie-ponctuelle";
-  const steps = allSteps.filter((s) => !(s === "rhythm" && oneOff));
+  const steps = quizSteps.filter((s) => !(s === "rhythm" && oneOff));
   const step: Step = steps[index];
+
+  // Audience measurement: each step is reported the first time it is shown.
+  const reported = useRef(new Set<Step>());
+  useEffect(() => {
+    if (reported.current.has(step)) return;
+    reported.current.add(step);
+    track({ name: "quiz_step", step });
+  }, [step]);
   const forOther = answers.who !== null && answers.who !== "self";
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => {
     setAnswers((a) => ({ ...a, [key]: value }));

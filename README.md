@@ -44,6 +44,7 @@ up or going to bed, medication, or any other care act.
 | `/contact` | Contact form: a few questions, then the contact details. Stores a lead with a fit score. |
 | `/connexion`, `/compte` | Passwordless sign-in and client space. |
 | `/admin` | CRM: dashboard, leads, clients, encounters, companions. Staff only. |
+| `/admin/audience` | Visitors, the funnel from a visit to a sent request, pages and sources. |
 | `/mentions-legales`, `/confidentialite` | Legal pages. |
 
 ## Local SEO
@@ -173,6 +174,16 @@ legal variables: the legal page shows "à compléter" for each missing one.
 - **Qualification**: `computeFit` in `src/lib/quiz.ts`: needs daily assistance
   → `review`; lives outside Troyes and its surroundings → `waitlist`;
   otherwise `qualified`.
+- **Audience measurement**: in house, without cookies or third parties. The
+  public pages report each page shown and each step of the contact form reached
+  to `/api/visit`; the lead action records the sent form itself. A visitor is a
+  hash of the day, the IP address and the browser (`src/lib/audience.ts`): it
+  changes every day and neither part is stored, so a returning person counts
+  once a day. Bots and signed-in people (the team) are left out, only the live
+  site is measured (`AUDIENCE_IN_DEV=1` to try it locally), and events are
+  deleted after 25 months. `ladoalado_audience()` does the counting; the page
+  is `/admin/audience`. The privacy page describes all of this: keep the two in
+  step.
 - **Data access**: staff read and write through row-level security. Clients
   never read tables directly: `ladoalado_my_account()`,
   `ladoalado_create_request()` and `ladoalado_update_my_preferences()` decide

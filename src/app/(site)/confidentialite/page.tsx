@@ -37,8 +37,8 @@ const sections: LegalSection[] = [
     text: "Vous pouvez demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en nous contactant aux coordonnées indiquées sur cette page. Vous pouvez aussi déposer une réclamation auprès de la CNIL (cnil.fr).",
   },
   {
-    title: "Cookies",
-    text: "Nous utilisons uniquement le cookie nécessaire pour maintenir votre connexion à l'espace client. Aucun cookie publicitaire ni de mesure d'audience n'est déposé.",
+    title: "Cookies et mesure d'audience",
+    text: "Nous utilisons uniquement le cookie nécessaire pour maintenir votre connexion à l'espace client. Aucun cookie publicitaire ni de mesure d'audience n'est déposé. Nous comptons les visites nous-mêmes, sans cookie et sans service tiers : les pages consultées, le site d'où vous venez et les étapes du formulaire de contact que vous avez atteintes. Votre adresse IP sert uniquement à calculer un identifiant anonyme qui change chaque jour ; elle n'est pas conservée, et rien ne permet de vous reconnaître d'un jour à l'autre. Ces chiffres sont supprimés au bout de 25 mois.",
   },
 ];
 

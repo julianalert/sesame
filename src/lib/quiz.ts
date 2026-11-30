@@ -6,6 +6,10 @@ import type { OfferSlug } from "@/content/offers";
  * here imports the content files, so their text stays out of the browser
  * bundle: services are checked on the server, in `actions/leads`.
  */
+/** The questions of the contact form, in the order they are asked. */
+export const quizSteps = ["who", "offer", "activities", "zone", "mobility", "rhythm", "time", "contact"] as const;
+export type QuizStep = (typeof quizSteps)[number];
+
 export const whoOptions = ["self", "family", "other"] as const;
 export const offerOptions = [
   "compagnie-ponctuelle",
