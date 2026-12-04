@@ -167,8 +167,30 @@ variable is ignored in production.
    Already signed in? Run
    `update public.ladoalado_profiles set role = 'staff' where email = 'you@example.com';`
 
-Supabase's built-in mailer is rate-limited to a few e-mails per hour. Connect an
-SMTP provider (Authentication → Emails) before real clients sign in.
+## Sign-in e-mails
+
+The app writes and sends the sign-in e-mail itself, through Resend
+(`src/lib/email.ts`): Supabase only makes the one-time token
+(`requestMagicLink` in `src/lib/actions/auth.ts`). Nothing is configured in
+Supabase for this.
+
+1. Create an account at resend.com, add the domain `allosesame.com` and copy the
+   DNS records it shows to the registrar.
+2. Create an API key (sending access) and set `RESEND_API_KEY` in `.env.local`
+   and in Vercel. `EMAIL_FROM` changes the sender
+   (`Sésame <connexion@allosesame.com>` by default).
+3. Run `supabase/migrations/20261204000000_login_links.sql`: it caps the
+   sendings (one a minute and five an hour per address, ten an hour per asker,
+   300 a day in all), which Supabase no longer does for us.
+
+Until both the key and the migration are there, Supabase sends its own e-mail
+as before: in English, a few per hour at most, and with a link that only works
+in the browser it was asked from. The link the app sends works from any device.
+
+The link opens the account, so it only ever points to one of our own addresses
+(`trustedOrigin` in `src/lib/crm/host.ts`). The link is valid for as long as
+Supabase says (Authentication → Emails → "Email OTP expiration", one hour by
+default): change the sentence in the e-mail if you change that.
 
 ## Deploy on Vercel
 

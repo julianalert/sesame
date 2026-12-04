@@ -153,6 +153,7 @@ const fr = {
     sending: "Envoi…",
     sent: "Consultez votre boîte mail. Nous avons envoyé un lien de connexion à {email}.",
     invalid: "Indiquez une adresse e-mail valide.",
+    limit: "Trop de liens ont été demandés. Réessayez dans une heure, ou appelez-nous.",
     linkError: "Le lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
     notClientYet: "Vous n'avez pas encore fait de demande ?",
   },

@@ -22,11 +22,13 @@ export function CrmLoginForm() {
       ? "Cette adresse e-mail n'est pas valide."
       : state.status === "not_configured"
         ? "La connexion n'est pas configurée sur cet environnement (variables Supabase manquantes)."
-        : state.status === "error"
-          ? "Envoi impossible pour le moment. Réessayez dans un instant."
-          : linkFailed
-            ? "Ce lien n'est plus valable. Demandez-en un nouveau."
-            : null;
+        : state.status === "limit"
+          ? "Trop de liens ont été demandés. Réessayez dans une heure."
+          : state.status === "error"
+            ? "Envoi impossible pour le moment. Réessayez dans un instant."
+            : linkFailed
+              ? "Ce lien n'est plus valable. Demandez-en un nouveau."
+              : null;
   return (
     <form action={action}>
       <input type="hidden" name="next" value="/" />

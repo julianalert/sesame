@@ -38,9 +38,11 @@ export function LoginForm({
       ? auth.invalid
       : state.status === "not_configured"
         ? errors.notConfigured
-        : state.status === "error"
-          ? errors.generic
-          : null;
+        : state.status === "limit"
+          ? auth.limit
+          : state.status === "error"
+            ? errors.generic
+            : null;
 
   return (
     <form action={action} noValidate className="space-y-5">
