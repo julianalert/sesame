@@ -1,9 +1,12 @@
 "use server";
 
+import { after } from "next/server";
 import { getService } from "@/content/services";
 import { recordEvent } from "@/lib/audience";
+import { notifyNewLead } from "@/lib/notify";
 import { computeFit, leadSchema, type Fit } from "@/lib/quiz";
 import { createAdminClient, isAdminConfigured } from "@/lib/supabase/server";
+import type { Lead } from "@/lib/types";
 
 export type SubmitLeadResult =
   | { ok: true; fit: Fit }
@@ -29,7 +32,7 @@ export async function submitLead(input: unknown): Promise<SubmitLeadResult> {
     return { ok: false, error: process.env.NODE_ENV === "production" ? "server" : "not_configured" };
   }
 
-  const { error } = await createAdminClient()
+  const { data: stored, error } = await createAdminClient()
     .from("ladoalado_leads")
     .insert({
       status: fit === "waitlist" ? "waitlist" : "new",
@@ -51,12 +54,16 @@ export async function submitLead(input: unknown): Promise<SubmitLeadResult> {
       time_prefs: lead.timePrefs,
       message: lead.message,
       source: lead.source,
-    });
+    })
+    .select()
+    .single();
 
   if (error) {
     console.error("submitLead failed:", error.message);
     return { ok: false, error: "server" };
   }
   await recordEvent({ name: "lead" });
+  // The administrators get an e-mail, once the visitor has their answer.
+  if (stored) after(() => notifyNewLead(stored as Lead));
   return { ok: true, fit };
 }

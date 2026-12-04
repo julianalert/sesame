@@ -167,7 +167,7 @@ variable is ignored in production.
    Already signed in? Run
    `update public.ladoalado_profiles set role = 'staff' where email = 'you@example.com';`
 
-## Sign-in e-mails
+## E-mails
 
 The app writes and sends the sign-in e-mail itself, through Resend
 (`src/lib/email.ts`): Supabase only makes the one-time token
@@ -186,6 +186,13 @@ Supabase for this.
 Until both the key and the migration are there, Supabase sends its own e-mail
 as before: in English, a few per hour at most, and with a link that only works
 in the browser it was asked from. The link the app sends works from any device.
+
+When someone sends the contact form, the administrators get an e-mail with the
+request and a link to it in the admin space (`src/lib/notify.ts`). It goes to
+every address listed on "Équipe et accès", never to the home helpers, and is
+sent after the visitor has their answer: a notice that fails is logged and
+never breaks the form. Past 20 requests in an hour, notices stop until it calms
+down. Needs `RESEND_API_KEY`; there is no notice without it.
 
 The link opens the account, so it only ever points to one of our own addresses
 (`trustedOrigin` in `src/lib/crm/host.ts`). The link is valid for as long as
