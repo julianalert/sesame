@@ -10,8 +10,21 @@ import { site, telHref } from "@/lib/site";
 const apiKey = (process.env.RESEND_API_KEY ?? "").trim();
 export const isEmailConfigured = Boolean(apiKey);
 
-/** "Sésame <connexion@allosesame.com>". The domain must be verified in Resend. */
-const from = (process.env.EMAIL_FROM ?? "").trim() || `${site.name} <connexion@${site.domain}>`;
+/** The name mailboxes show as the sender. */
+const senderName = "Allo Sésame";
+
+/**
+ * "Allo Sésame <connexion@allosesame.com>". `EMAIL_FROM` changes the address
+ * (its domain must be verified in Resend) and, written as "Name <address>",
+ * the name too. An address alone keeps the name above: without one, mailboxes
+ * show what comes before the @.
+ */
+export function sender(value = process.env.EMAIL_FROM) {
+  const given = (value ?? "").trim();
+  if (!given) return `${senderName} <connexion@${site.domain}>`;
+  return given.includes("<") ? given : `${senderName} <${given}>`;
+}
+const from = sender();
 
 export type Email = { subject: string; html: string; text: string };
 

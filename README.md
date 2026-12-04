@@ -178,7 +178,8 @@ Supabase for this.
    DNS records it shows to the registrar.
 2. Create an API key (sending access) and set `RESEND_API_KEY` in `.env.local`
    and in Vercel. `EMAIL_FROM` changes the sender
-   (`Sésame <connexion@allosesame.com>` by default).
+   (`Allo Sésame <connexion@allosesame.com>` by default; an address alone keeps
+   the name "Allo Sésame").
 3. Run `supabase/migrations/20261204000000_login_links.sql`: it caps the
    sendings (one a minute and five an hour per address, ten an hour per asker,
    300 a day in all), which Supabase no longer does for us.
