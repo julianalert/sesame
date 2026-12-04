@@ -4,8 +4,25 @@
     {
       "name": "sesame",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000
+    },
+    {
+      "name": "sesame-demo",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "CRM_DEMO=1",
+        "npm",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3210"
+      ],
+      "port": 3210
     }
   ]
 }

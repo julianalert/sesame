@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* The admin space has its own stylesheet (`src/app/admin/crm.css`): no utility classes to look for there. */
+@source not "./admin";
+@source not "../components/crm";
 
 /*
  * Sésame design tokens.

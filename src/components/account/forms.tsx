@@ -60,12 +60,15 @@ export function PreferencesForm({
   clientId,
   details,
   shareWithPayer,
+  shareReports,
   copy,
   genericError,
 }: {
   clientId: string;
   details: NonNullable<AccountRecord["details"]>;
   shareWithPayer: boolean;
+  /** Undefined until the database knows about reports: the choice is then not offered. */
+  shareReports?: boolean;
   copy: Dictionary["account"]["prefs"];
   genericError: string;
 }) {
@@ -107,6 +110,18 @@ export function PreferencesForm({
             className="mt-1 size-5 shrink-0 accent-[var(--primary)]"
           />
           {copy.share}
+        </label>
+      )}
+      {details.has_payer && shareReports !== undefined && (
+        <label className="flex cursor-pointer items-start gap-3 text-base text-navy">
+          <input type="hidden" name="reports_choice" value="1" />
+          <input
+            type="checkbox"
+            name="share_reports_with_payer"
+            defaultChecked={shareReports}
+            className="mt-1 size-5 shrink-0 accent-[var(--primary)]"
+          />
+          {copy.shareReports}
         </label>
       )}
       {state.status === "ok" && <Notice tone="success">{copy.saved}</Notice>}

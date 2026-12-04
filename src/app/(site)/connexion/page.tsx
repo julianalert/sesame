@@ -15,7 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Sends people who are already signed in straight to their space. */
 async function RedirectIfSignedIn() {
   const user = await getSessionUser();
-  if (user) redirect(user.role === "staff" ? routes.admin : routes.account);
+  // The team's space is on its own address (admin.allosesame.com), with its own sign-in.
+  if (user) redirect(routes.account);
   return null;
 }
 

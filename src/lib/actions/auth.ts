@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { safePath } from "@/lib/crm/host";
 import { routes, site } from "@/lib/site";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -20,7 +21,8 @@ export async function requestMagicLink(_prev: MagicLinkState, formData: FormData
   }
 
   const origin = (await headers()).get("origin") ?? site.url;
-  const next = encodeURIComponent(routes.account);
+  // The admin space signs in with the same form and lands on its own home page.
+  const next = encodeURIComponent(safePath(String(formData.get("next") ?? ""), routes.account));
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({

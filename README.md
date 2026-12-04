@@ -5,7 +5,8 @@ nowhere else: home help and companionship, for everyone. Older people are the
 first public, not the only one: people with a disability, people recovering
 from an operation and busy households are just as welcome, and no page may
 suggest otherwise. The whole site is about Troyes, and every page says so. One codebase covers the public site, the qualification quiz, the
-client space and the CRM. French only. Domain: allosesame.com.
+client space and the admin space of the team. French only. Domains:
+allosesame.com (site and client space) and admin.allosesame.com (admin space).
 
 Next.js 16 (App Router, Cache Components) · Tailwind CSS 4 · Supabase · Vercel
 
@@ -43,8 +44,8 @@ up or going to bed, medication, or any other care act.
 | `/aide-a-domicile-handicap` | Home help for people with a disability or reduced mobility. |
 | `/contact` | Contact form: a few questions, then the contact details. Stores a lead with a fit score. |
 | `/connexion`, `/compte` | Passwordless sign-in and client space. |
-| `/admin` | CRM: dashboard, leads, clients, encounters, companions. Staff only. |
-| `/admin/audience` | Visitors, the funnel from a visit to a sent request, pages and sources. |
+| `/compte/rapports` | Every visit report of a client, ten per page. |
+| `admin.allosesame.com` | The admin space of the team. See below. |
 | `/mentions-legales`, `/confidentialite` | Legal pages. |
 
 ## Local SEO
@@ -129,7 +130,19 @@ npm run dev
 ```
 
 The public pages and the quiz steps work without Supabase. Sending the quiz,
-signing in, the client space and the CRM need the database below.
+signing in, the client space and the admin space need the database below.
+
+To look at the admin space and the client space without a database, on sample
+data kept in memory:
+
+```bash
+CRM_DEMO=1 npm run dev
+```
+
+Then open `http://admin.localhost:3000` (a switch in the sidebar shows the space
+as an administrator or as a home helper) and `http://localhost:3000/compte`
+(the client space of the first sample client). Nothing is saved, and the
+variable is ignored in production.
 
 ## Set up Supabase
 
@@ -142,8 +155,9 @@ signing in, the client space and the CRM need the database below.
    to run on a new one.
 3. Copy the project URL, the publishable key and the secret key into `.env.local`.
 4. Authentication → URL configuration: set the site URL and add
-   `http://localhost:3000/auth/callback` and `https://allosesame.com/auth/callback`
-   to the redirect URLs.
+   `http://localhost:3000/auth/callback`, `https://allosesame.com/auth/callback`,
+   `http://admin.localhost:3000/auth/callback` and
+   `https://admin.allosesame.com/auth/callback` to the redirect URLs.
 5. Make yourself staff **before** signing in for the first time:
 
    ```sql
@@ -162,15 +176,71 @@ Import the repository, add the variables from `.env.example`, and set
 `NEXT_PUBLIC_SITE_URL` to `https://allosesame.com`. Fill in the address and the
 legal variables: the legal page shows "à compléter" for each missing one.
 
+Add both domains to the same project: `allosesame.com` and
+`admin.allosesame.com` (a CNAME record at the registrar). There is nothing else
+to configure: `src/proxy.ts` reads the host of each request.
+
+Run the new files of `supabase/migrations/` **before** deploying code that
+needs them. Until `20261202000000_admin_space.sql` has run, the admin space
+shows a page that says so, and the client space keeps working without the
+reports.
+
+## The admin space
+
+`admin.allosesame.com`, for the team. Its pages live in `src/app/admin` and are
+served at the root of the admin host: `/admin/clients` in the code is
+`admin.allosesame.com/clients` in the browser, and `/admin` on the public site
+redirects there. It has its own design system (`src/app/admin/crm.css`, scoped
+under `.crm`, light and dark), apart from the public site's.
+
+| Page | What it shows |
+| --- | --- |
+| Accueil | Today's visits, tasks, requests waiting for an answer, latest reports, alerts. |
+| Alertes | What needs attention, worked out from the data each time (`src/lib/crm/alerts.ts`). |
+| Tâches | To-do list of the team, linked to clients and requests. |
+| Planning | Visits to come, to close and past; planning one or a weekly series. |
+| Rapports | The visit reports, with the ones a helper flagged. |
+| Demandes | Requests from the contact form, as columns or as a table. |
+| Clients | The records: details, formula, visits, reports, requests, notes, tasks. |
+| Intervenants | The home helpers, their week and their reports. |
+| Statistiques, Audience | Activity of the business; visits of the public site. |
+| Équipe et accès | Who gets in, and as what. |
+
+Two kinds of people sign in there, with the same passwordless link as clients:
+
+- **Administrators** (`role = 'staff'`) see everything. Add or remove them on
+  the "Équipe et accès" page.
+- **Home helpers** get in as soon as the e-mail on their record (Intervenants)
+  matches the one they sign in with; making the record inactive closes the
+  door. They see their visits, the clients they visit (address, access,
+  preferences, emergency contact; never the prices or who pays) and write a
+  report after each visit.
+
+A **report** has a text for the client, the services done, and three things
+for the team only: how the visit went, a note, and a "needs attention" flag
+that raises an alert. Once published, the client reads it in their space; the
+person who pays reads it only when the client has agreed (a box in "Mes
+préférences"). A helper can edit their own report; administrators can edit
+and delete any.
+
+Sessions are per address: signing in on allosesame.com does not sign you in on
+admin.allosesame.com.
+
+A Server Action of the admin space must not call `redirect()`: Next.js renders
+the destination without going through the proxy, so the public page of the
+same path would be shown. Return to the client and navigate from there (see
+`SignOutButton`). And every page folder needs its `loading.tsx`.
+
 ## How it fits together
 
 - **Business facts**: `src/lib/site.ts` holds the name, the prices and the
   meeting length. Phone, e-mail, address and legal details come from the
   environment and are hidden when empty.
-- **Interface strings**: `src/i18n/fr.ts` (quiz, sign-in, client space, CRM).
+- **Interface strings**: `src/i18n/fr.ts` (quiz, sign-in, client space). The
+  admin space keeps its wording next to its screens.
 - **Design system**: tokens in `src/app/globals.css`, components in
   `src/components/ui`. Public pages use large type and 48px targets for older
-  readers; the CRM uses a denser scale.
+  readers. The admin space has its own, denser system.
 - **Qualification**: `computeFit` in `src/lib/quiz.ts`: needs daily assistance
   → `review`; lives outside Troyes and its surroundings → `waitlist`;
   otherwise `qualified`.
@@ -182,10 +252,15 @@ legal variables: the legal page shows "à compléter" for each missing one.
   once a day. Bots and signed-in people (the team) are left out, only the live
   site is measured (`AUDIENCE_IN_DEV=1` to try it locally), and events are
   deleted after 25 months. `ladoalado_audience()` does the counting; the page
-  is `/admin/audience`. The privacy page describes all of this: keep the two in
+  is "Audience" in the admin space. The privacy page describes all of this: keep the two in
   step.
 - **Data access**: staff read and write through row-level security. Clients
-  never read tables directly: `ladoalado_my_account()`,
+  never read tables directly: `ladoalado_my_account()`, `ladoalado_my_reports()`,
   `ladoalado_create_request()` and `ladoalado_update_my_preferences()` decide
-  what a beneficiary or a payer may see. A payer sees the encounters only when
+  what a beneficiary or a payer may see. Home helpers never read tables either:
+  `ladoalado_companion_agenda()`, `ladoalado_companion_client()`,
+  `ladoalado_team_reports()` and `ladoalado_save_report()` give them their
+  visits, their clients and the reports, and nothing else. The admin space
+  reads through one interface (`src/lib/crm/store.ts`), with a Supabase and a
+  sample-data implementation. A payer sees the encounters only when
   the beneficiary has chosen to share them.

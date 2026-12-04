@@ -3,6 +3,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
+import { isDemo } from "@/lib/crm/demo";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -10,6 +11,11 @@ export type SessionUser = { id: string; email: string; role: "client" | "staff" 
 
 /** The signed-in person, verified with Supabase on every request. */
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+  if (isDemo) {
+    // Demo mode: sample data, nobody signs in.
+    await connection();
+    return { id: "demo-client", email: "jeanne.mercier@example.fr", role: "client" };
+  }
   if (!isSupabaseConfigured) return null;
   // Session checks and everything after them (dates, live data) belong to the
   // request, never to a prerendered or prefetched shell.
@@ -37,9 +43,3 @@ export async function requireUser(): Promise<SessionUser> {
   return user;
 }
 
-/** Page guard for the CRM. RLS enforces the same rule in the database. */
-export async function requireStaff(): Promise<SessionUser> {
-  const user = await requireUser();
-  if (user.role !== "staff") redirect(routes.account);
-  return user;
-}

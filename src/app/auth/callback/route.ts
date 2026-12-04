@@ -1,13 +1,9 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminHost, safePath } from "@/lib/crm/host";
 import { routes } from "@/lib/site";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
-
-/** Only same-site paths are accepted as a post-login destination. */
-function safeNext(value: string | null) {
-  return value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") ? value : routes.account;
-}
 
 /**
  * Landing point of the e-mail link. Handles both link formats Supabase can
@@ -16,7 +12,8 @@ function safeNext(value: string | null) {
  */
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
-  const next = safeNext(searchParams.get("next"));
+  // On admin.allosesame.com the link lands on the admin home page, elsewhere on the client space.
+  const next = safePath(searchParams.get("next"), isAdminHost(request.headers.get("host")) ? "/" : routes.account);
   const destination = request.nextUrl.clone();
   destination.search = "";
 

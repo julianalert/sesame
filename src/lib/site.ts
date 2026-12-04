@@ -68,6 +68,7 @@ export const routes = {
   start: "/contact",
   login: "/connexion",
   account: "/compte",
+  /** Sent on to the admin space, which has its own address (see `src/proxy.ts`). */
   admin: "/admin",
   privacy: "/confidentialite",
   legal: "/mentions-legales",

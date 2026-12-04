@@ -1,14 +1,18 @@
 import { routes } from "@/lib/site";
-import { CalendarDays, MapPin, UserRound } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CalendarDays, MapPin, UserRound } from "lucide-react";
 import { PreferencesForm, RequestForm } from "@/components/account/forms";
+import { ReportTimeline, reportsPath } from "@/components/account/reports";
 import { NoRecord, type PendingLead } from "@/components/account/no-record";
-import { ButtonLink } from "@/components/ui/button";
+import { buttonClass } from "@/components/ui/button";
 import { Badge, Card, Eyebrow, Notice, type BadgeTone } from "@/components/ui/primitives";
 import { formatDate, formatDateTime, formatDuration, formatPrice, monthStartIso, t } from "@/i18n/format";
 import { dict, type Dictionary } from "@/i18n/get-dictionary";
 import { requireUser } from "@/lib/auth";
+import { isDemo } from "@/lib/crm/demo";
+import { getStore } from "@/lib/crm/store";
 import { createClient } from "@/lib/supabase/server";
-import type { AccountRecord, EncounterStatus, PlanStatus } from "@/lib/types";
+import type { AccountRecord, ClientReport, EncounterStatus, Page, PlanStatus } from "@/lib/types";
 
 const planTone: Record<PlanStatus, BadgeTone> = { active: "success", paused: "warning", cancelled: "neutral" };
 const encounterTone: Record<EncounterStatus, BadgeTone> = {
@@ -53,7 +57,19 @@ function EncounterItem({ e, dict }: { e: Encounter; dict: Dictionary }) {
   );
 }
 
-function ClientRecord({ record, dict }: { record: AccountRecord; dict: Dictionary }) {
+/** The latest reports shown on the page; the rest is on the page of all reports. */
+const LATEST = 3;
+
+function ClientRecord({
+  record,
+  reports,
+  dict,
+}: {
+  record: AccountRecord;
+  /** `null`: not shared with who pays. `undefined`: the database has no reports yet (migration not run). */
+  reports: Page<ClientReport> | null | undefined;
+  dict: Dictionary;
+}) {
   const a = dict.account;
   const mine = record.relation === "beneficiary";
   const encounters = record.encounters;
@@ -174,6 +190,38 @@ function ClientRecord({ record, dict }: { record: AccountRecord; dict: Dictionar
         </div>
       )}
 
+      {reports !== undefined && (
+        <Card className="p-6" id={`rapports-${record.id}`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 className="text-xl font-semibold text-navy">{a.reports.title}</h2>
+            {reports && reports.total > 0 && (
+              <p className="text-base text-muted-foreground">
+                {t(reports.total === 1 ? a.reports.count.one : a.reports.count.many, { count: reports.total })}
+              </p>
+            )}
+          </div>
+          {!reports ? (
+            <p className="mt-3 text-base text-muted-foreground">{t(a.reports.notShared, { name: record.full_name })}</p>
+          ) : reports.items.length ? (
+            <>
+              <p className="mb-6 mt-1 text-base text-muted-foreground">{a.reports.lead}</p>
+              <ReportTimeline reports={reports.items} copy={a.reports} />
+              {reports.total > reports.items.length && (
+                <Link
+                  href={reportsPath(record.id)}
+                  className="mt-6 inline-flex items-center gap-2 border-t border-border pt-5 text-base font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  {t(a.reports.all, { count: reports.total })}
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              )}
+            </>
+          ) : (
+            <p className="mt-3 text-base text-muted-foreground">{a.reports.empty}</p>
+          )}
+        </Card>
+      )}
+
       <div className="grid gap-6 md:grid-cols-2">
         <Card className="p-6">
           <h2 className="text-xl font-semibold text-navy">{a.request.title}</h2>
@@ -206,6 +254,7 @@ function ClientRecord({ record, dict }: { record: AccountRecord; dict: Dictionar
               clientId={record.id}
               details={record.details}
               shareWithPayer={record.share_with_payer}
+              shareReports={record.share_reports_with_payer}
               copy={a.prefs}
               genericError={dict.common.genericError}
             />
@@ -218,18 +267,33 @@ function ClientRecord({ record, dict }: { record: AccountRecord; dict: Dictionar
 
 export default async function AccountPage() {
   const user = await requireUser();
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("ladoalado_my_account");
-  const records = (data ?? []) as AccountRecord[];
+  const store = await getStore();
+  const { records, failed: error } = await store.myAccount();
   const firstName = records.find((r) => r.relation === "beneficiary")?.full_name.split(/\s+/)[0];
+
+  // Reports are read by the person visited, and by who pays once that person agrees.
+  const reports = await Promise.all(
+    records.map((r) =>
+      r.relation === "beneficiary" || r.share_reports_with_payer
+        ? store.myReports(r.id, LATEST, 0)
+        : r.share_reports_with_payer === undefined
+          ? undefined
+          : null,
+    ),
+  );
 
   // Nothing to show yet: did this person already send a request with this e-mail?
   let lead: PendingLead | null = null;
-  if (!error && records.length === 0) {
+  if (!error && records.length === 0 && !isDemo) {
+    const supabase = await createClient();
     const pending = await supabase.rpc("ladoalado_my_lead");
     if (pending.error) console.error("ladoalado_my_lead failed:", pending.error.message);
     lead = (pending.data as PendingLead | null) ?? null;
   }
+
+  // Team members land here when they sign in on the public site: their space is elsewhere.
+  const helper = user.role === "staff" || isDemo ? null : await store.whoami();
+  const teamLink = user.role === "staff" ? dict.account.staffLink : helper?.companion_id ? dict.account.teamLink : null;
 
   return (
     <div className="space-y-10">
@@ -237,10 +301,11 @@ export default async function AccountPage() {
         <h1 className="text-3xl font-semibold text-navy sm:text-4xl">
           {firstName ? t(dict.account.greeting, { name: firstName }) : dict.account.greetingPlain}
         </h1>
-        {user.role === "staff" && (
-          <ButtonLink href={routes.admin} variant="outline">
-            {dict.account.staffLink}
-          </ButtonLink>
+        {teamLink && (
+          // A plain link: the admin space is on another address (see `src/proxy.ts`).
+          <a href={routes.admin} className={buttonClass({ variant: "outline" })}>
+            {teamLink}
+          </a>
         )}
       </div>
 
@@ -252,8 +317,8 @@ export default async function AccountPage() {
 
       {!error && records.length === 0 && <NoRecord email={user.email} lead={lead} dict={dict} />}
 
-      {records.map((record) => (
-        <ClientRecord key={record.id} record={record} dict={dict} />
+      {records.map((record, i) => (
+        <ClientRecord key={record.id} record={record} reports={reports[i]} dict={dict} />
       ))}
     </div>
   );
