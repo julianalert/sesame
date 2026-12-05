@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
   },
   {
     title: "À quoi elles servent",
-    text: "À répondre à votre demande, organiser les rencontres et les interventions, et gérer votre formule. Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité tierce.",
+    text: "À répondre à votre demande, organiser les rencontres et les interventions, et gérer votre formule. Nous ne vendons pas vos données et ne les transmettons à aucun annonceur.",
   },
   {
     title: "Sur quelle base",
@@ -37,8 +37,8 @@ const sections: LegalSection[] = [
     text: "Vous pouvez demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en nous contactant aux coordonnées indiquées sur cette page. Vous pouvez aussi déposer une réclamation auprès de la CNIL (cnil.fr).",
   },
   {
-    title: "Cookies et mesure d'audience",
-    text: "Nous utilisons uniquement le cookie nécessaire pour maintenir votre connexion à l'espace client. Aucun cookie publicitaire ni de mesure d'audience n'est déposé. Nous comptons les visites nous-mêmes, sans cookie et sans service tiers : les pages consultées, le site d'où vous venez et les étapes du formulaire de contact que vous avez atteintes. Votre adresse IP sert uniquement à calculer un identifiant anonyme qui change chaque jour ; elle n'est pas conservée, et rien ne permet de vous reconnaître d'un jour à l'autre. Ces chiffres sont supprimés au bout de 25 mois.",
+    title: "Cookies, publicité et mesure d'audience",
+    text: "Nous utilisons le cookie nécessaire pour maintenir votre connexion à l'espace client. Nous faisons aussi de la publicité sur Google. Pour savoir si nos annonces amènent des demandes, le site charge la balise Google Ads : elle dépose des cookies sur votre appareil, qui retiennent notamment le clic sur une annonce, et Google est informé lorsqu'une demande est envoyée ou qu'un numéro de téléphone est cliqué. Google reçoit alors les informations techniques de votre navigateur, dont votre adresse IP et la page consultée. Nous ne lui transmettons ni votre nom, ni votre téléphone, ni votre e-mail, ni le contenu de votre demande. Vous pouvez bloquer ces cookies dans les réglages de votre navigateur. Par ailleurs, nous comptons les visites nous-mêmes, sans cookie et sans service tiers : les pages consultées, le site d'où vous venez et les étapes du formulaire de contact que vous avez atteintes. Votre adresse IP sert uniquement à calculer un identifiant anonyme qui change chaque jour ; elle n'est pas conservée, et rien ne permet de vous reconnaître d'un jour à l'autre. Ces chiffres sont supprimés au bout de 25 mois.",
   },
 ];
 

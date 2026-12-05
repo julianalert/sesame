@@ -284,6 +284,15 @@ same path would be shown. Return to the client and navigate from there (see
   deleted after 25 months. `ladoalado_audience()` does the counting; the page
   is "Audience" in the admin space. The privacy page describes all of this: keep the two in
   step.
+- **Google Ads conversions**: the public site, and only it, loads the Google
+  tag (`src/components/site/google-ads.tsx`), which keeps the ad click in a
+  cookie. Two conversions are sent to the campaign (`src/lib/ads.ts`): a
+  request stored by the lead action, except those from outside the area served,
+  and a click on a phone number. Only the live site loads the tag
+  (`NEXT_PUBLIC_ADS_IN_DEV=1` to try it locally). There is no consent banner
+  yet; the privacy page says the tag is there. The `utm_source` of the ad is
+  kept in memory for the visit and stored with the request ("Origine" in the
+  admin space), which gives a second count to compare with Google's.
 - **Data access**: staff read and write through row-level security. Clients
   never read tables directly: `ladoalado_my_account()`, `ladoalado_my_reports()`,
   `ladoalado_create_request()` and `ladoalado_update_my_preferences()` decide

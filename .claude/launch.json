@@ -23,6 +23,20 @@
         "3210"
       ],
       "port": 3210
+    },
+    {
+      "name": "sesame-ads",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "NEXT_PUBLIC_ADS_IN_DEV=1",
+        "npm",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3220"
+      ],
+      "port": 3220
     }
   ]
 }

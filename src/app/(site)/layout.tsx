@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Footer } from "@/components/site/footer";
+import { GoogleAds } from "@/components/site/google-ads";
 import { Header } from "@/components/site/header";
 import { PageViews } from "@/components/site/page-views";
 
@@ -13,6 +14,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Suspense>
         <PageViews />
       </Suspense>
+      <GoogleAds />
     </>
   );
 }

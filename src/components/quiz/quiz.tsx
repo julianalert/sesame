@@ -10,6 +10,7 @@ import { Card, Notice } from "@/components/ui/primitives";
 import { t } from "@/i18n/format";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { submitLead } from "@/lib/actions/leads";
+import { trackLeadConversion } from "@/lib/ads";
 import {
   methodOptions,
   mobilityOptions,
@@ -30,7 +31,7 @@ import {
   type Zone,
 } from "@/lib/quiz";
 import { telHref } from "@/lib/site";
-import { track } from "@/lib/track";
+import { campaignSource, track } from "@/lib/track";
 
 type Step = QuizStep;
 
@@ -244,11 +245,15 @@ export function Quiz({
         beneficiaryAware: answers.beneficiaryAware,
         message: answers.message,
         consent: answers.consent,
-        source: params.get("utm_source") ?? "",
+        source: campaignSource(),
         website: answers.website,
       });
-      if (result.ok) setDone(result.fit);
-      else setSubmitError(result.error === "not_configured" ? errors.notConfigured : errors.generic);
+      if (result.ok) {
+        // Google Ads learns from what is counted: a request from outside the
+        // area served is not one to look for more of, and neither is a bot's.
+        if (result.fit !== "waitlist" && !answers.website) trackLeadConversion();
+        setDone(result.fit);
+      } else setSubmitError(result.error === "not_configured" ? errors.notConfigured : errors.generic);
     });
   }
 
