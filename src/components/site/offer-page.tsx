@@ -8,7 +8,7 @@ import { offerPath, offers, type Offer } from "@/content/offers";
 import { servicePath, servicesIn } from "@/content/services";
 import { area } from "@/content/troyes";
 import { startHref } from "@/lib/links";
-import { breadcrumbLd, faqLd, JsonLd, serviceLd, type Crumb } from "@/lib/seo";
+import { breadcrumbLd, faqLd, JsonLd, serviceLd, videoLd, type Crumb } from "@/lib/seo";
 import { site } from "@/lib/site";
 import {
   ActivityCards,
@@ -21,6 +21,7 @@ import {
   Prose,
   Steps,
   TaxCreditPrice,
+  VideoSection,
 } from "./blocks";
 import { sectionIds } from "./header";
 import { offerIcons } from "./icons";
@@ -60,6 +61,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
             image: offer.image.src,
           }),
           faqLd(faq),
+          ...(offer.video ? [videoLd(offer.video)] : []),
         ]}
       />
       <Breadcrumbs crumbs={crumbs} />
@@ -74,6 +76,8 @@ export function OfferPage({ offer }: { offer: Offer }) {
         focus="object-[70%_8%]"
         mobileFocus="object-[100%_30%]"
       />
+
+      {offer.video && <VideoSection video={offer.video} />}
 
       <section className="border-b border-border bg-surface">
         <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">

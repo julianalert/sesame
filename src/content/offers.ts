@@ -1,4 +1,5 @@
 import type { Faq, ServiceCategory } from "./services";
+import { aideADomicileVideo, type Video } from "./videos";
 
 /**
  * The three offers. The two companionship formulas are presented together on
@@ -33,6 +34,8 @@ export type Offer = {
   servicesLead: string;
   image: { src: string; alt: string };
   faq: Faq[];
+  /** A YouTube video shown under the hero, with its title and what is said in it. */
+  video?: Video;
 };
 
 export const offers: Offer[] = [
@@ -185,6 +188,7 @@ export const offers: Offer[] = [
   {
     slug: "aide-a-domicile",
     category: "conciergerie",
+    video: aideADomicileVideo,
     image: {
       src: "/images/hero-aide-a-domicile.jpg",
       alt: "Une femme déballe un panier du marché sur la table de la cuisine et rit avec un homme en fauteuil roulant qui range les courses avec elle.",

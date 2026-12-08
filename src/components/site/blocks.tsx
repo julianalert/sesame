@@ -7,6 +7,7 @@ import { Badge, Card, Container, Eyebrow, SectionHeading, Slogan } from "@/compo
 import { afterTaxCredit, euros } from "@/content/home";
 import type { Faq, Service } from "@/content/services";
 import { area } from "@/content/troyes";
+import { youtubeEmbedSrc, type Video } from "@/content/videos";
 import { cn } from "@/lib/cn";
 import type { Crumb } from "@/lib/seo";
 import { routes, site } from "@/lib/site";
@@ -223,6 +224,32 @@ export function Prose({ paragraphs, className }: { paragraphs: string[]; classNa
         <p key={paragraph}>{paragraph}</p>
       ))}
     </div>
+  );
+}
+
+/**
+ * A YouTube video under its own title, with what is said in it written out
+ * below. The player loads only when the visitor scrolls near it.
+ */
+export function VideoSection({ video, eyebrow = "En vidéo" }: { video: Video; eyebrow?: string }) {
+  return (
+    <section aria-labelledby="video-title" className="border-b border-border">
+      <Container className="py-16 sm:py-20">
+        <SectionHeading id="video-title" eyebrow={eyebrow} title={video.title} className="max-w-3xl" />
+        <div className="mt-10 aspect-video max-w-4xl overflow-hidden rounded-2xl border border-border bg-navy shadow-sm">
+          <iframe
+            src={youtubeEmbedSrc(video)}
+            title={video.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="size-full"
+          />
+        </div>
+        <Prose className="mt-10 max-w-3xl" paragraphs={video.transcript} />
+      </Container>
+    </section>
   );
 }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { offerPath, offers } from "@/content/offers";
 import type { Faq } from "@/content/services";
 import { area } from "@/content/troyes";
+import { isoDuration, type Video, youtubeEmbedUrl, youtubeThumbnails, youtubeWatchUrl } from "@/content/videos";
 import { absoluteUrl, site } from "@/lib/site";
 
 export const defaultOgImage = { url: "/images/hero.jpg", width: 2048, height: 1152 };
@@ -174,5 +175,23 @@ export function faqLd(faq: Faq[]) {
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
+  };
+}
+
+/** A YouTube video embedded on the page, with what is said in it. */
+export function videoLd(video: Video) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: youtubeThumbnails(video),
+    uploadDate: video.uploadDate,
+    duration: isoDuration(video),
+    embedUrl: youtubeEmbedUrl(video),
+    sameAs: youtubeWatchUrl(video),
+    inLanguage: "fr-FR",
+    transcript: video.transcript.join(" "),
+    publisher: { "@id": businessId },
   };
 }
