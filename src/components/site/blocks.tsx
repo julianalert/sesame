@@ -231,9 +231,17 @@ export function Prose({ paragraphs, className }: { paragraphs: string[]; classNa
  * A YouTube video under its own title, with what is said in it written out
  * below. The player loads only when the visitor scrolls near it.
  */
-export function VideoSection({ video, eyebrow = "En vidéo" }: { video: Video; eyebrow?: string }) {
+export function VideoSection({
+  video,
+  eyebrow = "En vidéo",
+  className,
+}: {
+  video: Video;
+  eyebrow?: string;
+  className?: string;
+}) {
   return (
-    <section aria-labelledby="video-title" className="border-b border-border">
+    <section aria-labelledby="video-title" className={cn("border-b border-border", className)}>
       <Container className="py-16 sm:py-20">
         <SectionHeading id="video-title" eyebrow={eyebrow} title={video.title} className="max-w-3xl" />
         <div className="mt-10 aspect-video max-w-4xl overflow-hidden rounded-2xl border border-border bg-navy shadow-sm">

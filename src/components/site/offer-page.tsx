@@ -77,8 +77,6 @@ export function OfferPage({ offer }: { offer: Offer }) {
         mobileFocus="object-[100%_30%]"
       />
 
-      {offer.video && <VideoSection video={offer.video} />}
-
       <section className="border-b border-border bg-surface">
         <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
@@ -195,6 +193,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
       </section>
 
       <FaqSection id="questions" title={`${offer.name} ${area.at} : vos questions`} items={faq} />
+      {offer.video && <VideoSection video={offer.video} className="bg-surface" />}
       <CtaBand
         title={concierge ? "Dites-nous ce qui vous soulagerait." : "Qu'aimeriez-vous refaire avec quelqu'un ?"}
         href={cta.href}
