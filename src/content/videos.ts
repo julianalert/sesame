@@ -1,7 +1,7 @@
 /**
  * Videos published on YouTube and embedded on the site. Each one shows under
- * its YouTube title, with what is said in it written out below, so that the
- * page carries the same words as the video and Google ties the two together.
+ * its YouTube title; what is said in it goes to search engines in the
+ * structured data only, so that Google ties the video to the page.
  */
 export type Video = {
   youtubeId: string;

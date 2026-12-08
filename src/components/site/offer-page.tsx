@@ -126,6 +126,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
         </Container>
       </section>
 
+      {offer.video && <VideoSection video={offer.video} />}
       {concierge && <Audiences />}
 
       <section id="tarif" aria-labelledby="how-title" className="border-b border-border">
@@ -193,7 +194,6 @@ export function OfferPage({ offer }: { offer: Offer }) {
       </section>
 
       <FaqSection id="questions" title={`${offer.name} ${area.at} : vos questions`} items={faq} />
-      {offer.video && <VideoSection video={offer.video} className="bg-surface" />}
       <CtaBand
         title={concierge ? "Dites-nous ce qui vous soulagerait." : "Qu'aimeriez-vous refaire avec quelqu'un ?"}
         href={cta.href}

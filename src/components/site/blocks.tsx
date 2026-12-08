@@ -227,10 +227,7 @@ export function Prose({ paragraphs, className }: { paragraphs: string[]; classNa
   );
 }
 
-/**
- * A YouTube video under its own title, with what is said in it written out
- * below. The player loads only when the visitor scrolls near it.
- */
+/** A YouTube video under its own title. The player loads only when the visitor scrolls near it. */
 export function VideoSection({
   video,
   eyebrow = "En vidéo",
@@ -255,7 +252,6 @@ export function VideoSection({
             className="size-full"
           />
         </div>
-        <Prose className="mt-10 max-w-3xl" paragraphs={video.transcript} />
       </Container>
     </section>
   );
