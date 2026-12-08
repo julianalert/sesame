@@ -193,12 +193,32 @@ request and a link to it in the admin space (`src/lib/notify.ts`). It goes to
 every address listed on "Équipe et accès", never to the home helpers, and is
 sent after the visitor has their answer: a notice that fails is logged and
 never breaks the form. Past 20 requests in an hour, notices stop until it calms
-down. Needs `RESEND_API_KEY`; there is no notice without it.
+down. Needs `RESEND_API_KEY`; there is no notice without it. A text message can
+go out too: see "Text messages" below.
 
 The link opens the account, so it only ever points to one of our own addresses
 (`trustedOrigin` in `src/lib/crm/host.ts`). The link is valid for as long as
 Supabase says (Authentication → Emails → "Email OTP expiration", one hour by
 default): change the sentence in the e-mail if you change that.
+
+## Text messages
+
+When someone sends the contact form, the phones listed in `NOTIFY_SMS_TO` also
+get a text message: the name, the number to call back and the town (`textTeam`
+in `src/lib/notify.ts`). It goes through Brevo (`src/lib/sms.ts`), on the same
+terms as the e-mail, and stops sooner: past 5 requests in an hour. Either one
+works without the other.
+
+1. Create an account at brevo.com and buy SMS credits (about 0.045 € HT per SMS
+   to France when this was written; the credits do not expire).
+2. SMTP & API → API keys: create a key and set `BREVO_API_KEY`, then
+   `NOTIFY_SMS_TO`, in `.env.local` and in Vercel.
+
+Phones show "AlloSesame" as the sender (`SMS_SENDER` changes it). When the
+credits run out, the text messages stop and the e-mail still goes: Brevo's
+refusal is in the logs. Messages are written in the plain SMS alphabet ("ç"
+becomes "c"): one accent outside it would make each message cost two or three
+SMS.
 
 ## Deploy on Vercel
 
